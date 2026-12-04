@@ -221,6 +221,15 @@ int main() {
     return 0;
 }</code></pre>
 
+  <h3>Optional: keep your code style when saving</h3>
+  <p>LazyVim formats C++ on save using clang-format's defaults (2-space indents, short functions squeezed onto one line). To keep 4-space indents, save this as <code>.clang-format</code> in your cp folder:</p>
+  <pre><code>BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true</code></pre>
+
   <h3>Windows only: let clangd find bits/stdc++.h</h3>
   <p>clangd (the C++ language server) doesn't know about MinGW's headers by default, so it shows <code>'bits/stdc++.h' file not found</code>. Tell it to use <code>g++</code>:</p>
   <pre><code>New-Item -ItemType Directory -Force $env:LOCALAPPDATA\clangd | Out-Null
