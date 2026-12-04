@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovim From Zero</title>
+<meta name="description" content="A step-by-step course for learning Neovim, LazyVim and its plugins, from never having used Vim to using it like a pro, including competitive programming.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237aa2f7'/><text x='16' y='22' font-size='16' font-family='monospace' font-weight='700' text-anchor='middle' fill='%230f1117'>N</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <button class="menu-btn" aria-label="Open lessons menu">☰ Lessons</button>
+  <strong>Neovim From Zero</strong>
+</div>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="logo">N</span> Neovim From Zero</div>
+  <div style="color:var(--muted);font-size:.85rem">From "how do I quit?" to pro.</div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Your progress</span><span id="progressText">0 / 0</span></div>
+    <div class="progress-bar"><span id="progressFill"></span></div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-group"><h4>Start</h4>
+      <a href="#welcome"><span class="num">0</span>Welcome &amp; roadmap</a>
+      <a href="#typing"><span class="num">1</span>Typing foundations</a>
+    </div>
+    <div class="nav-group"><h4>Vim core</h4>
+      <a href="#modes"><span class="num">2</span>Open, quit &amp; modes</a>
+      <a href="#motions"><span class="num">3</span>Moving around</a>
+      <a href="#grammar"><span class="num">4</span>The editing language</a>
+      <a href="#textobjects"><span class="num">5</span>Text objects</a>
+      <a href="#search"><span class="num">6</span>Search &amp; jump</a>
+      <a href="#visual"><span class="num">7</span>Visual mode</a>
+      <a href="#commandline"><span class="num">8</span>Commands &amp; replace</a>
+      <a href="#registers"><span class="num">9</span>Copy, registers &amp; macros</a>
+    </div>
+    <div class="nav-group"><h4>LazyVim</h4>
+      <a href="#lazyvim"><span class="num">10</span>LazyVim essentials</a>
+      <a href="#coding"><span class="num">11</span>Coding with LSP</a>
+      <a href="#plugins"><span class="num">12</span>Plugin power pack</a>
+    </div>
+    <div class="nav-group"><h4>Go pro</h4>
+      <a href="#cp"><span class="num">13</span>Competitive programming</a>
+      <a href="#plan"><span class="num">14</span>30-day training plan</a>
+      <a href="#customize"><span class="num">15</span>Customize &amp; fix things</a>
+    </div>
+    <div class="nav-group"><h4>Tools</h4>
+      <a href="#quiz"><span class="num">?</span>Key drill quiz</a>
+      <a href="#cheatsheet"><span class="num">≡</span>Cheat sheet</a>
+    </div>
+  </nav>
+
+  <button class="theme-btn" id="themeBtn">Switch to light theme</button>
+  <button class="theme-btn" id="resetProgress" style="margin-top:8px">Reset progress</button>
+</aside>
+
+<main>
+
+<!-- ============================ 0 WELCOME ============================ -->
+<section class="lesson" id="welcome" data-title="Welcome">
+  <div class="eyebrow">Lesson 0</div>
+  <h1>Welcome. You're going to learn Neovim.</h1>
+  <p class="lead">This course assumes you know nothing: not Vim, not the plugins, not even touch typing. Take one lesson at a time. Practice each lesson inside Neovim before moving on.</p>
+
+  <h2>What is Neovim, and what is LazyVim?</h2>
+  <ul>
+    <li><strong>Neovim</strong> is a text editor you control almost entirely with the keyboard. Instead of reaching for the mouse, you type short commands like <kbd>d</kbd><kbd>w</kbd> ("delete word"). Once these become muscle memory you edit code at the speed you think.</li>
+    <li><strong>LazyVim</strong> is a ready-made setup for Neovim. It adds a file explorer, fuzzy search, autocomplete, error checking, git tools and a menu that shows you every shortcut. It's already installed on your laptop.</li>
+    <li><strong>Plugins</strong> are add-ons. LazyVim manages them with a plugin manager called <em>lazy.nvim</em>, and you open its window with <kbd>Space</kbd><kbd>l</kbd>.</li>
+  </ul>
+
+  <h2>What's installed on your laptop</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Thing</th><th>What it's for</th></tr></thead>
+    <tbody>
+      <tr><td><code>nvim</code></td><td>Neovim itself. Type <code>nvim</code> in any terminal.</td></tr>
+      <tr><td>LazyVim config</td><td>Lives in <code>C:\Users\mazen\.config\nvim</code> (your system sets <code>XDG_CONFIG_HOME</code> there).</td></tr>
+      <tr><td><code>g++</code> (WinLibs)</td><td>C++ compiler for competitive programming.</td></tr>
+      <tr><td>clangd, pyright, ruff</td><td>"Language servers" that give autocomplete and error checking for C++ and Python.</td></tr>
+      <tr><td>ripgrep, fd</td><td>Super-fast search tools LazyVim uses to find files and text.</td></tr>
+      <tr><td>lazygit</td><td>A visual git interface, opened with <kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd>.</td></tr>
+      <tr><td>Node.js</td><td>Needed by some language servers.</td></tr>
+      <tr><td>JetBrainsMono Nerd Font</td><td>A font with icons. Set it as your terminal font (see below).</td></tr>
+      <tr><td>competitest.nvim</td><td>Runs your solution against test cases in one keypress.</td></tr>
+      <tr><td>precognition, hardtime, vim-be-good</td><td>Training plugins: motion hints, a habit coach and a practice game.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn"><strong>Do this once: set the font</strong>
+    Open Windows Terminal → <kbd>Ctrl</kbd><kbd>,</kbd> (Settings) → your PowerShell profile → <em>Appearance</em> → <em>Font face</em> → choose <strong>JetBrainsMono Nerd Font</strong> → Save. Without it you'll see little boxes instead of icons. (You also have WezTerm installed; it already ships with a Nerd Font fallback.)
+  </div>
+
+  <h2>The roadmap</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Week 1: Survive</h3>Open/quit, modes, moving with <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> and words, basic editing, saving. Lessons 1–4.</div>
+    <div class="card"><h3>Week 2: Speak Vim</h3>Text objects, search, visual mode, replace, registers and macros. Lessons 5–9.</div>
+    <div class="card"><h3>Week 3: Use LazyVim</h3>Find files, grep, buffers, windows, LSP, the plugins. Lessons 10–12.</div>
+    <div class="card"><h3>Week 4: Go fast</h3>Competitive programming workflow, daily drills, customizing. Lessons 13–15.</div>
+  </div>
+
+  <div class="callout tip"><strong>The one rule</strong>
+    For the first two weeks, <em>it will be slower than VS Code</em>. That's normal. Everyone goes through it. By week three you'll match your old speed, and after that you'll pass it.
+  </div>
+</section>
+
+<!-- ============================ 1 TYPING ============================ -->
+<section class="lesson" id="typing" data-title="Typing">
+  <div class="eyebrow">Lesson 1</div>
+  <h1>Typing foundations</h1>
+  <p class="lead">Vim is built for people who type without looking at the keyboard. You don't need to be fast yet. You need to stop looking down.</p>
+
+  <h2>The home row</h2>
+  <p>Rest your fingers on the middle row of letters:</p>
+  <pre><code>Left hand:   A  S  D  F        (pinky, ring, middle, index)
+Right hand:  J  K  L  ;        (index, middle, ring, pinky)
+Thumbs:      Space</code></pre>
+  <p>Feel the small bumps on <kbd>F</kbd> and <kbd>J</kbd>? Those let you find home without looking. Every finger reaches up or down from home and comes back.</p>
+  <p>Notice where your right hand rests: <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> are exactly the Vim movement keys (and <kbd>H</kbd> is one step left of your index finger). Vim was designed for touch typists.</p>
+
+  <h2>Which finger presses which key</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Finger</th><th>Keys</th></tr></thead>
+    <tbody>
+      <tr><td>Left pinky</td><td><kbd>Q</kbd> <kbd>A</kbd> <kbd>Z</kbd> <kbd>Tab</kbd> <kbd>Shift</kbd> <kbd>Esc</kbd> <kbd>1</kbd></td></tr>
+      <tr><td>Left ring</td><td><kbd>W</kbd> <kbd>S</kbd> <kbd>X</kbd> <kbd>2</kbd></td></tr>
+      <tr><td>Left middle</td><td><kbd>E</kbd> <kbd>D</kbd> <kbd>C</kbd> <kbd>3</kbd></td></tr>
+      <tr><td>Left index</td><td><kbd>R</kbd> <kbd>F</kbd> <kbd>V</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>B</kbd> <kbd>4</kbd> <kbd>5</kbd></td></tr>
+      <tr><td>Right index</td><td><kbd>Y</kbd> <kbd>H</kbd> <kbd>N</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>M</kbd> <kbd>6</kbd> <kbd>7</kbd></td></tr>
+      <tr><td>Right middle</td><td><kbd>I</kbd> <kbd>K</kbd> <kbd>,</kbd> <kbd>8</kbd></td></tr>
+      <tr><td>Right ring</td><td><kbd>O</kbd> <kbd>L</kbd> <kbd>.</kbd> <kbd>9</kbd></td></tr>
+      <tr><td>Right pinky</td><td><kbd>P</kbd> <kbd>;</kbd> <kbd>/</kbd> <kbd>'</kbd> <kbd>[</kbd> <kbd>]</kbd> <kbd>Enter</kbd> <kbd>Shift</kbd> <kbd>0</kbd></td></tr>
+    </tbody>
+  </table></div>
+  <p>Capital letters: hold <kbd>Shift</kbd> with the pinky of the <em>opposite</em> hand. For <kbd>A</kbd>, use right Shift; for <kbd>J</kbd>, use left Shift.</p>
+
+  <h2>Where to practice</h2>
+  <ul>
+    <li><a href="https://www.keybr.com" target="_blank" rel="noopener">keybr.com</a>: teaches you letter by letter. Best for complete beginners.</li>
+    <li><a href="https://monkeytype.com" target="_blank" rel="noopener">monkeytype.com</a>: once you know all the letters. Try the "code" language modes too.</li>
+    <li><a href="https://www.speedcoder.net" target="_blank" rel="noopener">speedcoder.net</a>: type real code with brackets and symbols.</li>
+  </ul>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Do 15 minutes on keybr.com every day this week. Don't look at your hands, even if you're slow.</li>
+      <li>Accuracy before speed: aim for 95%+ accuracy. Speed comes on its own.</li>
+      <li>Goal by end of month: 40+ words per minute without looking. Good enough for Vim.</li>
+    </ol>
+  </div>
+
+  <div class="callout tip"><strong>Pro tip: Esc is far away</strong>
+    You'll press <kbd>Esc</kbd> constantly. Many Vim users remap Caps Lock to Esc. You can do this with <strong>PowerToys → Keyboard Manager</strong> (remap <em>Caps Lock</em> → <em>Escape</em>). <kbd>Ctrl</kbd><kbd>[</kbd> also works as Esc everywhere in Vim.
+  </div>
+</section>
+
+<!-- ============================ 2 MODES ============================ -->
+<section class="lesson" id="modes" data-title="Modes">
+  <div class="eyebrow">Lesson 2</div>
+  <h1>Open, quit, and the idea of modes</h1>
+  <p class="lead">The single most important idea in Vim: keys do different things depending on which <em>mode</em> you're in.</p>
+
+  <h2>Opening Neovim</h2>
+  <pre><code>nvim                 # open the LazyVim dashboard
+nvim solution.cpp    # open (or create) a file
+nvim .               # open the current folder</code></pre>
+  <p>Open a terminal in a folder (in File Explorer: right-click → <em>Open in Terminal</em>), then type one of those.</p>
+
+  <h2>Quitting (the famous problem)</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Type</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Esc</kbd> then <code>:w</code> <kbd>Enter</kbd></td><td>Save (<strong>w</strong>rite)</td></tr>
+      <tr><td><code>:q</code> <kbd>Enter</kbd></td><td>Quit (fails if there are unsaved changes)</td></tr>
+      <tr><td><code>:wq</code> <kbd>Enter</kbd></td><td>Save and quit</td></tr>
+      <tr><td><code>:q!</code> <kbd>Enter</kbd></td><td>Quit and <em>throw away</em> changes</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>q</kbd><kbd>q</kbd></td><td>LazyVim: quit everything</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>s</kbd></td><td>LazyVim: save (works in any mode)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The four modes</h2>
+  <div class="grid-2">
+    <div class="card"><h3>Normal mode</h3>The default. Keys are <em>commands</em>: <kbd>j</kbd> moves down, <kbd>d</kbd> deletes, <kbd>u</kbd> undoes. <strong>You spend most of your time here.</strong> Press <kbd>Esc</kbd> to get back to it from anywhere.</div>
+    <div class="card"><h3>Insert mode</h3>Keys type text, like a normal editor. The bottom-left shows <code>INSERT</code>. Enter it with <kbd>i</kbd>, leave with <kbd>Esc</kbd>.</div>
+    <div class="card"><h3>Visual mode</h3>Select text, then act on it. Enter with <kbd>v</kbd> (characters), <kbd>V</kbd> (lines) or <kbd>Ctrl</kbd><kbd>v</kbd> (a block).</div>
+    <div class="card"><h3>Command mode</h3>Press <kbd>:</kbd> in Normal mode. Type a command like <code>w</code> and press <kbd>Enter</kbd>.</div>
+  </div>
+
+  <div class="callout"><strong>Lost? Press Esc.</strong>
+    If anything weird is happening, press <kbd>Esc</kbd> two or three times. You're now in Normal mode, and everything is safe. Then <kbd>u</kbd> undoes your last change.
+  </div>
+
+  <h2>Ways to enter Insert mode</h2>
+  <p>Each one puts the cursor in a different place. Using the right one saves keystrokes.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Starts typing…</th><th>Remember it as</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>i</kbd></td><td>before the cursor</td><td><strong>i</strong>nsert</td></tr>
+      <tr><td><kbd>a</kbd></td><td>after the cursor</td><td><strong>a</strong>ppend</td></tr>
+      <tr><td><kbd>I</kbd></td><td>at the start of the line</td><td>big insert</td></tr>
+      <tr><td><kbd>A</kbd></td><td>at the end of the line</td><td>big append. Super common, e.g. adding a <code>;</code></td></tr>
+      <tr><td><kbd>o</kbd></td><td>on a new line below</td><td><strong>o</strong>pen line</td></tr>
+      <tr><td><kbd>O</kbd></td><td>on a new line above</td><td>big open</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Undo and redo</h2>
+  <p><kbd>u</kbd> undoes. <kbd>Ctrl</kbd><kbd>r</kbd> redoes. You can undo as much as you want. Nothing is permanent until you quit.</p>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Run <code>nvim practice.txt</code>. Press <kbd>i</kbd>, type a sentence, press <kbd>Esc</kbd>, then type <code>:wq</code> and press <kbd>Enter</kbd>.</li>
+      <li>Open it again. Press <kbd>A</kbd> to add a word at the end, <kbd>Esc</kbd>. Press <kbd>o</kbd> to add a new line, <kbd>Esc</kbd>. Press <kbd>u</kbd> a few times, then <kbd>Ctrl</kbd><kbd>r</kbd>.</li>
+      <li>Run <code>:Tutor</code> inside Neovim and do the first lesson. It's Neovim's built-in interactive tutorial.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 3 MOTIONS ============================ -->
+<section class="lesson" id="motions" data-title="Moving">
+  <div class="eyebrow">Lesson 3</div>
+  <h1>Moving around</h1>
+  <p class="lead">In Vim you don't hold the arrow keys. You <em>jump</em>. Each motion here is a word in a language you'll combine in the next lesson.</p>
+
+  <h2>The basics: h j k l</h2>
+  <pre><code>        k  (up)
+  h (left)    l (right)
+        j  (down: j hangs below the line, like a down arrow)</code></pre>
+  <p>Use these instead of arrow keys. Your hand never leaves the home row. But don't press <kbd>j</kbd> 20 times: that's what the next motions are for. (The <em>hardtime</em> plugin will gently remind you if you do.)</p>
+
+  <h2>Words</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Moves to</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>w</kbd></td><td>start of the next <strong>w</strong>ord</td></tr>
+      <tr><td><kbd>b</kbd></td><td><strong>b</strong>ack to the start of the word</td></tr>
+      <tr><td><kbd>e</kbd></td><td><strong>e</strong>nd of the word</td></tr>
+      <tr><td><kbd>W</kbd> <kbd>B</kbd> <kbd>E</kbd></td><td>same, but a "WORD" is anything between spaces, so <code>arr[i+1]</code> counts as one</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Lines</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Moves to</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>0</kbd></td><td>very start of the line</td></tr>
+      <tr><td><kbd>^</kbd></td><td>first non-space character (usually what you want)</td></tr>
+      <tr><td><kbd>$</kbd></td><td>end of the line</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The whole file</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Moves to</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>g</kbd><kbd>g</kbd></td><td>first line</td></tr>
+      <tr><td><kbd>G</kbd></td><td>last line</td></tr>
+      <tr><td><kbd>4</kbd><kbd>2</kbd><kbd>G</kbd></td><td>line 42 (also <code>:42</code> <kbd>Enter</kbd>)</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>d</kbd> / <kbd>Ctrl</kbd><kbd>u</kbd></td><td>half a page <strong>d</strong>own / <strong>u</strong>p</td></tr>
+      <tr><td><kbd>}</kbd> / <kbd>{</kbd></td><td>next / previous empty line (jump between blocks of code)</td></tr>
+      <tr><td><kbd>z</kbd><kbd>z</kbd></td><td>scroll so the cursor line is in the middle of the screen</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>o</kbd> / <kbd>Ctrl</kbd><kbd>i</kbd></td><td>jump back / forward to where you were (like browser back)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Counts: the multiplier</h2>
+  <p>Put a number before almost any motion: <kbd>5</kbd><kbd>j</kbd> = down 5 lines, <kbd>3</kbd><kbd>w</kbd> = forward 3 words. LazyVim shows <em>relative line numbers</em> on the left. The number next to a line is exactly how many <kbd>j</kbd>/<kbd>k</kbd> you need to reach it. See "7" next to a line? Press <kbd>7</kbd><kbd>j</kbd>.</p>
+
+  <div class="callout tip"><strong>Training wheels: precognition</strong>
+    You'll see small letters above your line showing where <kbd>w</kbd>, <kbd>b</kbd>, <kbd>e</kbd>, <kbd>^</kbd>, <kbd>$</kbd> would take you. That's the <em>precognition</em> plugin. Toggle it with <kbd>Space</kbd><kbd>u</kbd><kbd>P</kbd> once you don't need it anymore.
+  </div>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Open any long file (try one of your OSPF configs). Move only with <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>$</kbd> <kbd>gg</kbd> <kbd>G</kbd> and counts for 10 minutes.</li>
+      <li>Play <code>:VimBeGood</code> → choose <em>hjkl</em>, then <em>relative</em>. Do a few rounds of each.</li>
+      <li>Challenge: unplug your mouse for one coding session.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 4 GRAMMAR ============================ -->
+<section class="lesson" id="grammar" data-title="Editing language">
+  <div class="eyebrow">Lesson 4</div>
+  <h1>The editing language</h1>
+  <p class="lead">This is the lesson that makes Vim click. Vim commands are <em>sentences</em>: a verb, an optional number, and a noun.</p>
+
+  <div class="grammar">
+    <div class="part"><b>d</b><small>verb</small></div><span class="plus">+</span>
+    <div class="part"><b>3</b><small>count (optional)</small></div><span class="plus">+</span>
+    <div class="part"><b>w</b><small>motion / noun</small></div><span class="plus">=</span>
+    <div class="part"><b>d3w</b><small>"delete 3 words"</small></div>
+  </div>
+
+  <h2>The verbs (operators)</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Verb</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>d</kbd></td><td><strong>d</strong>elete (also cuts: the text goes to the clipboard)</td></tr>
+      <tr><td><kbd>c</kbd></td><td><strong>c</strong>hange: delete, then enter Insert mode</td></tr>
+      <tr><td><kbd>y</kbd></td><td><strong>y</strong>ank, which is Vim's word for copy</td></tr>
+      <tr><td><kbd>&gt;</kbd> / <kbd>&lt;</kbd></td><td>indent / un-indent</td></tr>
+      <tr><td><kbd>=</kbd></td><td>auto-indent</td></tr>
+      <tr><td><kbd>g</kbd><kbd>c</kbd></td><td>toggle comment (LazyVim)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Combine them with any motion from lesson 3</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Sentence</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>d</kbd><kbd>w</kbd></td><td>delete to the next word</td></tr>
+      <tr><td><kbd>d</kbd><kbd>$</kbd></td><td>delete to end of line</td></tr>
+      <tr><td><kbd>c</kbd><kbd>w</kbd></td><td>change the rest of this word</td></tr>
+      <tr><td><kbd>y</kbd><kbd>G</kbd></td><td>copy from here to end of file</td></tr>
+      <tr><td><kbd>d</kbd><kbd>2</kbd><kbd>j</kbd></td><td>delete this line and 2 below</td></tr>
+      <tr><td><kbd>&gt;</kbd><kbd>}</kbd></td><td>indent until the next blank line</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Doubling = the whole line</h2>
+  <p>Press a verb twice to act on the current line: <kbd>d</kbd><kbd>d</kbd> deletes the line, <kbd>y</kbd><kbd>y</kbd> copies it, <kbd>c</kbd><kbd>c</kbd> rewrites it, <kbd>&gt;</kbd><kbd>&gt;</kbd> indents it, <kbd>g</kbd><kbd>c</kbd><kbd>c</kbd> comments it. <kbd>3</kbd><kbd>d</kbd><kbd>d</kbd> deletes three lines.</p>
+
+  <h2>Shortcuts worth knowing</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Same as</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>x</kbd></td><td><code>dl</code></td><td>delete one character</td></tr>
+      <tr><td><kbd>D</kbd></td><td><code>d$</code></td><td>delete to end of line</td></tr>
+      <tr><td><kbd>C</kbd></td><td><code>c$</code></td><td>change to end of line</td></tr>
+      <tr><td><kbd>r</kbd><kbd>x</kbd></td><td></td><td>replace the character under the cursor with <code>x</code></td></tr>
+      <tr><td><kbd>J</kbd></td><td></td><td>join the next line onto this one</td></tr>
+      <tr><td><kbd>~</kbd></td><td></td><td>flip upper/lower case</td></tr>
+      <tr><td><kbd>p</kbd> / <kbd>P</kbd></td><td></td><td>paste after / before the cursor</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The dot: Vim's superpower</h2>
+  <p><kbd>.</kbd> repeats your last change. Change a word with <kbd>c</kbd><kbd>w</kbd><code>count</code><kbd>Esc</kbd>, move to the next place, press <kbd>.</kbd>, and it's done again. Think in terms of "make one change that can be repeated with dot".</p>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Type five lines of any C++ code. Then: delete a line (<kbd>dd</kbd>), paste it elsewhere (<kbd>p</kbd>), copy a line (<kbd>yy</kbd>) and paste it 3 times (<kbd>3p</kbd>).</li>
+      <li>Use <kbd>cw</kbd> to rename a variable, then move to the next occurrence and press <kbd>.</kbd>.</li>
+      <li><code>:VimBeGood</code> → <em>delete</em> and <em>ci{</em> games.</li>
+      <li>Say the sentence in your head as you type it: "change word", "delete to end of line". It speeds up learning a lot.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 5 TEXT OBJECTS ============================ -->
+<section class="lesson" id="textobjects" data-title="Text objects">
+  <div class="eyebrow">Lesson 5</div>
+  <h1>Text objects</h1>
+  <p class="lead">Text objects let you act on a "thing" (a word, the inside of brackets, a function) no matter where your cursor is inside it.</p>
+
+  <p>The pattern is <strong>verb + <kbd>i</kbd> or <kbd>a</kbd> + object</strong>:</p>
+  <ul>
+    <li><kbd>i</kbd> = <strong>inside</strong> (just the contents)</li>
+    <li><kbd>a</kbd> = <strong>around</strong> (the contents plus the brackets/quotes/space)</li>
+  </ul>
+
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Object</th><th>Example</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>w</kbd> word</td><td><kbd>c</kbd><kbd>i</kbd><kbd>w</kbd></td><td>replace the word under the cursor</td></tr>
+      <tr><td><kbd>(</kbd> or <kbd>b</kbd></td><td><kbd>d</kbd><kbd>i</kbd><kbd>(</kbd></td><td><code>solve(<s>a, b</s>)</code> → <code>solve()</code></td></tr>
+      <tr><td><kbd>{</kbd> or <kbd>B</kbd></td><td><kbd>c</kbd><kbd>i</kbd><kbd>{</kbd></td><td>rewrite the body of a block</td></tr>
+      <tr><td><kbd>[</kbd></td><td><kbd>c</kbd><kbd>i</kbd><kbd>[</kbd></td><td><code>a[<s>i+1</s>]</code> → type a new index</td></tr>
+      <tr><td><kbd>"</kbd> <kbd>'</kbd></td><td><kbd>c</kbd><kbd>i</kbd><kbd>"</kbd></td><td>rewrite a string</td></tr>
+      <tr><td><kbd>&lt;</kbd> / <kbd>t</kbd></td><td><kbd>d</kbd><kbd>i</kbd><kbd>t</kbd></td><td>delete inside an HTML tag</td></tr>
+      <tr><td><kbd>p</kbd> paragraph</td><td><kbd>y</kbd><kbd>a</kbd><kbd>p</kbd></td><td>copy a block of lines</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Extra objects LazyVim adds (mini.ai)</h3>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Object</th><th>Example</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>f</kbd></td><td><kbd>d</kbd><kbd>a</kbd><kbd>f</kbd></td><td>a whole <strong>f</strong>unction</td></tr>
+      <tr><td><kbd>c</kbd></td><td><kbd>y</kbd><kbd>a</kbd><kbd>c</kbd></td><td>a whole <strong>c</strong>lass</td></tr>
+      <tr><td><kbd>a</kbd></td><td><kbd>c</kbd><kbd>i</kbd><kbd>a</kbd></td><td>a function <strong>a</strong>rgument: <code>f(x, <u>y</u>, z)</code></td></tr>
+      <tr><td><kbd>q</kbd></td><td><kbd>c</kbd><kbd>i</kbd><kbd>q</kbd></td><td>any <strong>q</strong>uote, whichever is nearest</td></tr>
+      <tr><td><kbd>g</kbd></td><td><kbd>y</kbd><kbd>i</kbd><kbd>g</kbd></td><td>the entire file</td></tr>
+    </tbody>
+  </table></div>
+  <p>The magic: your cursor only needs to be <em>somewhere inside</em>. With the cursor anywhere in <code>cout &lt;&lt; "hello world";</code>, <kbd>c</kbd><kbd>i</kbd><kbd>"</kbd> jumps in and replaces the string.</p>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Write <code>int ans = max(a[i], dp[i-1] + cost(i, j));</code>. With the cursor at the start, change the contents of <code>cost(...)</code>: <kbd>f</kbd><kbd>(</kbd> isn't even needed, try <kbd>c</kbd><kbd>i</kbd><kbd>(</kbd> from inside.</li>
+      <li>Delete a whole function with <kbd>d</kbd><kbd>a</kbd><kbd>f</kbd>, then <kbd>u</kbd> to bring it back.</li>
+      <li>Copy the whole file with <kbd>y</kbd><kbd>i</kbd><kbd>g</kbd>. Handy for pasting a solution into a judge.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 6 SEARCH ============================ -->
+<section class="lesson" id="search" data-title="Search">
+  <div class="eyebrow">Lesson 6</div>
+  <h1>Search and jump</h1>
+  <p class="lead">The fastest way to move is to look at where you want to go and jump there.</p>
+
+  <h2>On the current line: f and t</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Jumps</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>f</kbd><kbd>x</kbd></td><td>forward onto the next <code>x</code> (<strong>f</strong>ind)</td></tr>
+      <tr><td><kbd>t</kbd><kbd>x</kbd></td><td>forward to just before <code>x</code> (<strong>t</strong>ill)</td></tr>
+      <tr><td><kbd>F</kbd><kbd>x</kbd> / <kbd>T</kbd><kbd>x</kbd></td><td>same, backwards</td></tr>
+      <tr><td><kbd>;</kbd> / <kbd>,</kbd></td><td>repeat the last f/t forward / backward</td></tr>
+    </tbody>
+  </table></div>
+  <p>Combine with verbs: <kbd>d</kbd><kbd>t</kbd><kbd>;</kbd> deletes up to the semicolon. <kbd>c</kbd><kbd>f</kbd><kbd>)</kbd> changes up to and including the next <code>)</code>.</p>
+
+  <h2>In the whole file</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>/</kbd><code>text</code> <kbd>Enter</kbd></td><td>search forward</td></tr>
+      <tr><td><kbd>?</kbd><code>text</code> <kbd>Enter</kbd></td><td>search backward</td></tr>
+      <tr><td><kbd>n</kbd> / <kbd>N</kbd></td><td>next / previous match</td></tr>
+      <tr><td><kbd>*</kbd> / <kbd>#</kbd></td><td>search the word under the cursor forward / backward</td></tr>
+      <tr><td><kbd>%</kbd></td><td>jump to the matching bracket <code>( ) [ ] { }</code></td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>LazyVim: also clears the search highlight</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Flash: jump anywhere in two keystrokes</h2>
+  <p>LazyVim includes <strong>flash.nvim</strong>. Press <kbd>s</kbd>, type the first one or two letters of where you want to go, and labels appear on every match. Press the label to teleport there.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>s</kbd></td><td>flash jump (type characters, then the label)</td></tr>
+      <tr><td><kbd>S</kbd></td><td>select a code structure (an expression, a block, a function)</td></tr>
+      <tr><td><kbd>f</kbd> <kbd>t</kbd></td><td>flash also enhances these: press <kbd>f</kbd> again to go to the next match</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>In a long file, use <kbd>/</kbd> to find a word, then <kbd>n</kbd> through all matches.</li>
+      <li>Put the cursor on a variable and press <kbd>*</kbd> to find every use.</li>
+      <li>Navigate a file using only <kbd>s</kbd> (flash) for 5 minutes. It feels like cheating.</li>
+      <li>Use <kbd>%</kbd> to bounce between opening and closing braces of a loop.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 7 VISUAL ============================ -->
+<section class="lesson" id="visual" data-title="Visual mode">
+  <div class="eyebrow">Lesson 7</div>
+  <h1>Visual mode</h1>
+  <p class="lead">Sometimes you want to see what you're selecting first. Visual mode is "select, then act".</p>
+
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Selects</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>v</kbd></td><td>characters</td></tr>
+      <tr><td><kbd>V</kbd></td><td>whole lines</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>v</kbd></td><td>a rectangular block (columns)</td></tr>
+      <tr><td><kbd>g</kbd><kbd>v</kbd></td><td>re-select your last selection</td></tr>
+      <tr><td><kbd>o</kbd></td><td>(while selecting) jump to the other end of the selection</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Expand the selection with any motion (<kbd>w</kbd>, <kbd>j</kbd>, <kbd>}</kbd>, <kbd>G</kbd>…) or a text object (<kbd>v</kbd><kbd>i</kbd><kbd>(</kbd>). Then press a verb:</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does to the selection</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>d</kbd> <kbd>y</kbd> <kbd>c</kbd></td><td>delete / copy / change</td></tr>
+      <tr><td><kbd>&gt;</kbd> <kbd>&lt;</kbd></td><td>indent / un-indent (LazyVim keeps the selection so you can repeat)</td></tr>
+      <tr><td><kbd>g</kbd><kbd>c</kbd></td><td>comment / uncomment</td></tr>
+      <tr><td><kbd>Alt</kbd><kbd>j</kbd> / <kbd>Alt</kbd><kbd>k</kbd></td><td>LazyVim: move the selected lines down / up</td></tr>
+      <tr><td><kbd>U</kbd> / <kbd>u</kbd></td><td>UPPERCASE / lowercase</td></tr>
+      <tr><td><kbd>J</kbd></td><td>join selected lines</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Block mode: edit many lines at once</h2>
+  <p>To add <code>// </code> or any text at the start of 5 lines: <kbd>Ctrl</kbd><kbd>v</kbd>, <kbd>4</kbd><kbd>j</kbd>, <kbd>I</kbd>, type the text, <kbd>Esc</kbd>. It appears on every line. Use <kbd>A</kbd> instead of <kbd>I</kbd> (after <kbd>$</kbd>) to append to the end of every line.</p>
+
+  <div class="callout tip"><strong>Pro habit</strong>
+    Experts use visual mode less over time, because <kbd>d</kbd><kbd>i</kbd><kbd>(</kbd> is faster than <kbd>v</kbd><kbd>i</kbd><kbd>(</kbd><kbd>d</kbd>, and it works with <kbd>.</kbd>. Use visual mode when you need to see the selection; use verbs directly when you know what you want.
+  </div>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Write 5 lines like <code>int a = 1;</code>. Use block mode to add <code>const </code> in front of all of them.</li>
+      <li>Select a function with <kbd>V</kbd> and some <kbd>j</kbd>, then move it with <kbd>Alt</kbd><kbd>j</kbd>/<kbd>Alt</kbd><kbd>k</kbd>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 8 COMMAND LINE ============================ -->
+<section class="lesson" id="commandline" data-title="Commands">
+  <div class="eyebrow">Lesson 8</div>
+  <h1>Commands and find &amp; replace</h1>
+  <p class="lead">The <kbd>:</kbd> command line does bigger jobs: saving, replacing across a file, running shell commands.</p>
+
+  <h2>Find and replace</h2>
+  <pre><code>:s/old/new/          replace first "old" on this line
+:s/old/new/g         replace all on this line   (g = global)
+:%s/old/new/g        replace all in the whole file (% = every line)
+:%s/old/new/gc       same, but ask to confirm each one (y/n/a/q)
+:'&lt;,'&gt;s/old/new/g    only in the visual selection (press : after selecting)</code></pre>
+  <p>Example: <code>:%s/int/long long/g</code> turns every <code>int</code> into <code>long long</code>. To match whole words only: <code>:%s/\&lt;int\&gt;/long long/g</code>.</p>
+
+  <div class="callout tip"><strong>Easier: grug-far</strong>
+    For search and replace across <em>many files</em>, press <kbd>Space</kbd><kbd>s</kbd><kbd>r</kbd>. It opens a find-and-replace panel with a live preview.
+  </div>
+
+  <h2>Useful commands</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Command</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><code>:e file.cpp</code></td><td>open (edit) a file</td></tr>
+      <tr><td><code>:42</code></td><td>go to line 42</td></tr>
+      <tr><td><code>:g/pattern/d</code></td><td>delete every line containing the pattern</td></tr>
+      <tr><td><code>:sort</code></td><td>sort lines (select them first with <kbd>V</kbd>)</td></tr>
+      <tr><td><code>:!g++ %</code></td><td>run a shell command (<code>%</code> = current file name)</td></tr>
+      <tr><td><code>:noh</code></td><td>clear search highlight</td></tr>
+      <tr><td><code>:help w</code></td><td>open help for anything (e.g. the <kbd>w</kbd> motion)</td></tr>
+      <tr><td><code>:Tutor</code></td><td>the interactive tutorial</td></tr>
+    </tbody>
+  </table></div>
+  <p>Press <kbd>Tab</kbd> to autocomplete commands and file names. Press <kbd>↑</kbd> to cycle through previous commands. <kbd>Space</kbd><kbd>:</kbd> searches your command history.</p>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>In a copy of a C++ file, rename a variable in the whole file with <code>:%s/old/new/gc</code>, approving each with <kbd>y</kbd>.</li>
+      <li>Use <code>:help ciw</code> and read it. Getting used to <code>:help</code> is a pro skill.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 9 REGISTERS ============================ -->
+<section class="lesson" id="registers" data-title="Registers & macros">
+  <div class="eyebrow">Lesson 9</div>
+  <h1>Copy &amp; paste, registers and macros</h1>
+  <p class="lead">Vim has many clipboards, called registers, and it can record and replay your keystrokes.</p>
+
+  <h2>The system clipboard</h2>
+  <p>LazyVim connects Vim's yank to the Windows clipboard. <kbd>y</kbd> copies so you can <kbd>Ctrl</kbd><kbd>v</kbd> in your browser, and text copied in the browser pastes in Vim with <kbd>p</kbd>. <kbd>y</kbd><kbd>i</kbd><kbd>g</kbd> copies the whole file to submit to a judge.</p>
+
+  <div class="callout warn"><strong>Delete also copies</strong>
+    <kbd>d</kbd>, <kbd>c</kbd> and <kbd>x</kbd> put the deleted text in the clipboard too. If you copy something, delete a line, then paste, you'll get the deleted line. Fix: paste from register 0, which always holds your last <em>yank</em>: <kbd>"</kbd><kbd>0</kbd><kbd>p</kbd>. Or use the yank history below.
+  </div>
+
+  <h2>Yank history (yanky plugin)</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>p</kbd></td><td>open your yank history and pick what to paste</td></tr>
+      <tr><td><kbd>p</kbd> then <kbd>[</kbd><kbd>y</kbd> / <kbd>]</kbd><kbd>y</kbd></td><td>after pasting, cycle through older copies</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Named registers</h2>
+  <p>Put <kbd>"</kbd> + a letter before a yank or paste: <kbd>"</kbd><kbd>a</kbd><kbd>y</kbd><kbd>y</kbd> copies a line into register <code>a</code>, and <kbd>"</kbd><kbd>a</kbd><kbd>p</kbd> pastes it later. <code>:reg</code> lists them all. Pressing <kbd>"</kbd> alone in LazyVim shows a preview of every register.</p>
+
+  <h2>Macros: record once, replay 100 times</h2>
+  <ol>
+    <li><kbd>q</kbd><kbd>q</kbd>: start recording into register <code>q</code> (the bottom shows "recording @q").</li>
+    <li>Do the edit once, ending where the next one should start (often <kbd>j</kbd><kbd>0</kbd>).</li>
+    <li><kbd>q</kbd>: stop recording.</li>
+    <li><kbd>@</kbd><kbd>q</kbd>: replay once. <kbd>@</kbd><kbd>@</kbd>: replay again. <kbd>5</kbd><kbd>0</kbd><kbd>@</kbd><kbd>q</kbd>: replay 50 times.</li>
+  </ol>
+  <p>Example: turn a list of numbers <code>1 2 3</code> (one per line) into <code>a[0] = 1;</code> etc. Record on the first line: <kbd>q</kbd><kbd>q</kbd> <kbd>I</kbd><code>a[] = </code><kbd>Esc</kbd> <kbd>A</kbd><code>;</code><kbd>Esc</kbd> <kbd>j</kbd> <kbd>q</kbd>, then <kbd>9</kbd><kbd>@</kbd><kbd>q</kbd>.</p>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Type 10 words, one per line. Record a macro that wraps each in quotes and adds a comma: <code>"word",</code>.</li>
+      <li>Copy a line, delete another, then use <kbd>Space</kbd><kbd>p</kbd> to paste the copied one.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 10 LAZYVIM ============================ -->
+<section class="lesson" id="lazyvim" data-title="LazyVim essentials">
+  <div class="eyebrow">Lesson 10</div>
+  <h1>LazyVim essentials</h1>
+  <p class="lead">Now the modern-IDE part: files, search, tabs, splits and terminals. Nearly everything starts with the <strong>leader key</strong>, which is <kbd>Space</kbd>.</p>
+
+  <h2>which-key: the menu that teaches you</h2>
+  <p>Press <kbd>Space</kbd> and wait a moment. A popup lists every command group: <code>f</code> = file, <code>s</code> = search, <code>c</code> = code, <code>g</code> = git, <code>b</code> = buffer, <code>w</code> = window, <code>u</code> = UI toggles, <code>x</code> = diagnostics, <code>r</code> = competitive (your custom group). Press a letter to drill in. <strong>You don't have to memorize anything. Explore with Space.</strong></p>
+  <p>Can't remember a shortcut? <kbd>Space</kbd><kbd>s</kbd><kbd>k</kbd> searches all keymaps by description.</p>
+
+  <h2>Finding things</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>Space</kbd></td><td>find a file by name (fuzzy: <code>solcpp</code> finds <code>solution.cpp</code>)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>/</kbd></td><td>search text in all files of the project</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>f</kbd><kbd>r</kbd></td><td>recent files</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>,</kbd></td><td>switch between open files (buffers)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>e</kbd></td><td>toggle the file explorer sidebar</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>f</kbd><kbd>m</kbd></td><td>mini.files: a file manager you edit like text (see lesson 12)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>s</kbd><kbd>h</kbd></td><td>search help pages</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>f</kbd><kbd>c</kbd></td><td>find a file in your Neovim config</td></tr>
+    </tbody>
+  </table></div>
+  <p>Inside a picker: type to filter, <kbd>Ctrl</kbd><kbd>j</kbd>/<kbd>Ctrl</kbd><kbd>k</kbd> or arrows to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close.</p>
+  <p>In the explorer: <kbd>j</kbd>/<kbd>k</kbd> move, <kbd>Enter</kbd> or <kbd>l</kbd> open, <kbd>h</kbd> close folder, <kbd>a</kbd> add file (end the name with <code>/</code> for a folder), <kbd>d</kbd> delete, <kbd>r</kbd> rename, <kbd>?</kbd> shows all keys.</p>
+
+  <h2>Buffers: your open files</h2>
+  <p>Each open file is a <em>buffer</em>, shown as tabs along the top.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Shift</kbd><kbd>h</kbd> / <kbd>Shift</kbd><kbd>l</kbd></td><td>previous / next buffer</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>b</kbd><kbd>d</kbd></td><td>close the current buffer</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>b</kbd><kbd>o</kbd></td><td>close all other buffers</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>`</kbd></td><td>flip to the previously used buffer</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Windows: splits</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>|</kbd></td><td>split right (side by side)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>-</kbd></td><td>split below</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></td><td>move to the window left / down / up / right</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>w</kbd><kbd>d</kbd></td><td>close this window</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + arrows</td><td>resize</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Terminal</h2>
+  <p><kbd>Ctrl</kbd><kbd>/</kbd> toggles a terminal inside Neovim. Run <code>g++</code>, <code>git</code>, anything. Press <kbd>Ctrl</kbd><kbd>/</kbd> again to hide it.</p>
+
+  <h2>Sessions and housekeeping</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>q</kbd><kbd>s</kbd></td><td>restore the session (files you had open last time in this folder)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>l</kbd></td><td>Lazy: plugin manager. Press <kbd>U</kbd> inside to update plugins</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>m</kbd></td><td>Mason: install language servers</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>u</kbd><kbd>C</kbd></td><td>try different color schemes</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>n</kbd></td><td>notification history</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li><code>cd "D:\College Projects\OSPF-Multi-Area-Project"</code> then <code>nvim .</code>. Find a router config with <kbd>Space</kbd><kbd>Space</kbd>.</li>
+      <li>Search for <code>area</code> across the project with <kbd>Space</kbd><kbd>/</kbd>.</li>
+      <li>Open two files side by side with <kbd>Space</kbd><kbd>|</kbd> and move between them with <kbd>Ctrl</kbd><kbd>h</kbd>/<kbd>Ctrl</kbd><kbd>l</kbd>.</li>
+      <li>Press <kbd>Space</kbd> and spend 5 minutes just reading the menus.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 11 CODING ============================ -->
+<section class="lesson" id="coding" data-title="Coding with LSP">
+  <div class="eyebrow">Lesson 11</div>
+  <h1>Coding with LSP</h1>
+  <p class="lead">LSP (Language Server Protocol) is what gives VS Code its smarts. clangd does it for C++, pyright for Python. They're installed and start automatically.</p>
+
+  <h2>Autocomplete</h2>
+  <p>A menu appears as you type.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd><kbd>n</kbd> / <kbd>Ctrl</kbd><kbd>p</kbd></td><td>next / previous suggestion (arrows also work)</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>accept the suggestion</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>e</kbd></td><td>close the menu</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>Space</kbd></td><td>open the menu manually</td></tr>
+      <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd><kbd>Tab</kbd></td><td>jump between placeholders in a snippet</td></tr>
+    </tbody>
+  </table></div>
+  <p>Snippets: type <code>for</code>, <code>if</code>, <code>while</code>, <code>main</code> and pick the snippet from the menu to get a whole template.</p>
+
+  <h2>Navigating code</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>g</kbd><kbd>d</kbd></td><td>go to definition (even into STL headers)</td></tr>
+      <tr><td><kbd>g</kbd><kbd>r</kbd></td><td>list all references</td></tr>
+      <tr><td><kbd>K</kbd></td><td>show documentation / type of the symbol under the cursor</td></tr>
+      <tr><td><kbd>Ctrl</kbd><kbd>o</kbd></td><td>jump back after <kbd>gd</kbd></td></tr>
+      <tr><td><kbd>Space</kbd><kbd>s</kbd><kbd>s</kbd></td><td>jump to a function/variable in this file</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>h</kbd></td><td>clangd: switch between <code>.cpp</code> and <code>.h</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Errors (diagnostics)</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>]</kbd><kbd>d</kbd> / <kbd>[</kbd><kbd>d</kbd></td><td>next / previous problem</td></tr>
+      <tr><td><kbd>]</kbd><kbd>e</kbd> / <kbd>[</kbd><kbd>e</kbd></td><td>next / previous error only</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>d</kbd></td><td>show the full message for this line</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>x</kbd><kbd>x</kbd></td><td>Trouble: list all problems in a panel</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>a</kbd></td><td>code action: quick fixes like "add missing include"</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Editing code</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>r</kbd></td><td>rename a symbol everywhere (live preview as you type)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>f</kbd></td><td>format the file (it also auto-formats on save)</td></tr>
+      <tr><td><kbd>g</kbd><kbd>c</kbd><kbd>c</kbd> / <kbd>g</kbd><kbd>c</kbd> + motion</td><td>comment toggle</td></tr>
+      <tr><td><kbd>g</kbd><kbd>c</kbd><kbd>o</kbd> / <kbd>g</kbd><kbd>c</kbd><kbd>O</kbd></td><td>add a comment below / above</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>u</kbd><kbd>f</kbd></td><td>toggle format-on-save</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout"><strong>Auto-pairs</strong>
+    Typing <code>(</code> automatically adds <code>)</code>. Just keep typing; when you type <code>)</code> it skips over the auto-inserted one. Toggle with <kbd>Space</kbd><kbd>u</kbd><kbd>p</kbd> if it annoys you.
+  </div>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Open <code>C:\Users\mazen\cp\template.cpp</code>. Type a deliberate error (e.g. <code>int x = "a";</code>) and see the diagnostic. Jump to it with <kbd>]</kbd><kbd>d</kbd>.</li>
+      <li>Put the cursor on <code>cin</code> and press <kbd>K</kbd>, then <kbd>gd</kbd>, then <kbd>Ctrl</kbd><kbd>o</kbd> to come back.</li>
+      <li>Rename <code>solve</code> to <code>run</code> with <kbd>Space</kbd><kbd>c</kbd><kbd>r</kbd>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 12 PLUGINS ============================ -->
+<section class="lesson" id="plugins" data-title="Plugin power pack">
+  <div class="eyebrow">Lesson 12</div>
+  <h1>Plugin power pack</h1>
+  <p class="lead">These are the plugins people recommend most, all installed and configured for you. Learn one per day.</p>
+
+  <h2>mini.surround: add, change, delete surroundings</h2>
+  <p>Everything starts with <kbd>g</kbd><kbd>s</kbd>.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Keys</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>g</kbd><kbd>s</kbd><kbd>a</kbd> + object + char</td><td><kbd>gsa</kbd><kbd>iw</kbd><kbd>"</kbd>: <code>hello</code> → <code>"hello"</code></td></tr>
+      <tr><td><kbd>g</kbd><kbd>s</kbd><kbd>d</kbd> + char</td><td><kbd>gsd</kbd><kbd>"</kbd>: <code>"hello"</code> → <code>hello</code></td></tr>
+      <tr><td><kbd>g</kbd><kbd>s</kbd><kbd>r</kbd> + old + new</td><td><kbd>gsr</kbd><kbd>(</kbd><kbd>[</kbd>: <code>(x)</code> → <code>[ x ]</code> (use <kbd>]</kbd> for no spaces)</td></tr>
+      <tr><td>visual + <kbd>g</kbd><kbd>s</kbd><kbd>a</kbd> + char</td><td>surround a selection</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Harpoon: instant switching between your key files</h2>
+  <p>Mark the 3–4 files you're working on and jump to them with one key.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>H</kbd></td><td>add the current file to the Harpoon list</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>h</kbd></td><td>show the list (edit it like text: <kbd>dd</kbd> removes, reorder lines to reorder)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>1</kbd>…<kbd>5</kbd></td><td>jump to file 1–5</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>mini.files: a file manager you edit like text</h2>
+  <p><kbd>Space</kbd><kbd>f</kbd><kbd>m</kbd> opens columns of folders. Move with <kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd>. To create a file, make a new line (<kbd>o</kbd>) and type its name. To rename, edit the text. To delete, <kbd>dd</kbd>. Then press <kbd>=</kbd> to apply all changes at once. <kbd>q</kbd> closes it, <kbd>g</kbd><kbd>.</kbd> shows hidden files.</p>
+
+  <h2>Lazygit: git without memorizing commands</h2>
+  <p><kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd> opens a full git interface. Inside: <kbd>Space</kbd> stages a file, <kbd>c</kbd> commits, <kbd>P</kbd> pushes, <kbd>p</kbd> pulls, <kbd>?</kbd> shows all keys, <kbd>q</kbd> quits.</p>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does (gitsigns)</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>]</kbd><kbd>h</kbd> / <kbd>[</kbd><kbd>h</kbd></td><td>next / previous changed chunk ("hunk")</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>p</kbd></td><td>preview what changed in this hunk</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>r</kbd></td><td>undo the hunk (reset)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>g</kbd><kbd>b</kbd></td><td>who wrote this line (blame)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>More gems</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Plugin</th><th>Key</th><th>Use</th></tr></thead>
+    <tbody>
+      <tr><td>grug-far</td><td><kbd>Space</kbd><kbd>s</kbd><kbd>r</kbd></td><td>project-wide search &amp; replace with preview</td></tr>
+      <tr><td>trouble</td><td><kbd>Space</kbd><kbd>x</kbd><kbd>x</kbd></td><td>panel of all errors and warnings</td></tr>
+      <tr><td>todo-comments</td><td><kbd>]</kbd><kbd>t</kbd> / <kbd>Space</kbd><kbd>s</kbd><kbd>t</kbd></td><td>jump to / list <code>TODO:</code> <code>FIX:</code> comments</td></tr>
+      <tr><td>undotree</td><td><kbd>Space</kbd><kbd>s</kbd><kbd>u</kbd></td><td>browse every past version of the file</td></tr>
+      <tr><td>yanky</td><td><kbd>Space</kbd><kbd>p</kbd></td><td>clipboard history</td></tr>
+      <tr><td>noice</td><td><kbd>Space</kbd><kbd>s</kbd><kbd>n</kbd><kbd>a</kbd></td><td>message history</td></tr>
+      <tr><td>mini.hipatterns</td><td>automatic</td><td>shows colors like <code>#ff0000</code> in color</td></tr>
+      <tr><td>markdown-preview</td><td><kbd>Space</kbd><kbd>c</kbd><kbd>p</kbd></td><td>live preview a <code>.md</code> file in the browser</td></tr>
+      <tr><td>scratch buffer</td><td><kbd>Space</kbd><kbd>.</kbd></td><td>a throwaway notepad</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Training plugins (remove them later)</h2>
+  <ul>
+    <li><strong>precognition</strong>: motion hints above your line. <kbd>Space</kbd><kbd>u</kbd><kbd>P</kbd> toggles.</li>
+    <li><strong>hardtime</strong>: shows a hint when you do something slow, like pressing <kbd>j</kbd> many times. <code>:Hardtime toggle</code> switches it off. <code>:Hardtime report</code> shows your worst habits.</li>
+    <li><strong>vim-be-good</strong>: practice games. Run <code>:VimBeGood</code> in an empty buffer.</li>
+  </ul>
+  <p>When you feel fluent, delete <code>C:\Users\mazen\.config\nvim\lua\plugins\learning.lua</code> and restart Neovim.</p>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Surround a word with quotes, change them to parentheses, then delete them.</li>
+      <li>Open 3 files, harpoon each, and switch with <kbd>Space</kbd><kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>.</li>
+      <li>Create a folder and two files using only mini.files.</li>
+      <li>Make a change in your OSPF repo and look at it with <kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd> (don't commit if you don't want to; <kbd>q</kbd> to exit).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 13 CP ============================ -->
+<section class="lesson" id="cp" data-title="Competitive programming">
+  <div class="eyebrow">Lesson 13</div>
+  <h1>Competitive programming workflow</h1>
+  <p class="lead">Grab a problem from Codeforces, get its sample tests automatically, solve, and test everything with one key.</p>
+
+  <h2>One-time setup</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-key="cp-ext"> Install the <strong>Competitive Companion</strong> extension in your browser (Chrome Web Store or Firefox Add-ons).</label></li>
+    <li><label><input type="checkbox" data-key="cp-font"> Set your terminal font to JetBrainsMono Nerd Font (lesson 0).</label></li>
+    <li><label><input type="checkbox" data-key="cp-template"> Look at your template: <code>C:\Users\mazen\cp\template.cpp</code>. Edit it to your taste (add your favorite macros).</label></li>
+  </ul>
+  <p>Everything else is already configured: <code>g++ -std=c++17 -O2 -Wall</code>, problems saved to <code>C:\Users\mazen\cp\&lt;judge&gt;\&lt;contest&gt;\</code>, and the template is auto-inserted.</p>
+
+  <h2>The workflow</h2>
+  <ol>
+    <li>Open a terminal and run <code>nvim</code> (anywhere).</li>
+    <li>Press <kbd>Space</kbd><kbd>r</kbd><kbd>p</kbd> (receive problem). Neovim now waits.</li>
+    <li>In your browser, on the Codeforces / AtCoder / CSES problem page, click the green <strong>Competitive Companion</strong> (+) button.</li>
+    <li>Neovim creates the file with your template and stores the sample tests.</li>
+    <li>Write your solution in <code>solve()</code>.</li>
+    <li>Press <kbd>Space</kbd><kbd>r</kbd><kbd>r</kbd>: it compiles and runs every test. You see <code>CORRECT</code>, <code>WRONG</code>, <code>TIMEOUT</code> or a compile error for each.</li>
+    <li>All green? <kbd>y</kbd><kbd>i</kbd><kbd>g</kbd> copies the whole file. Paste it in the judge, or submit the file.</li>
+  </ol>
+  <p>During a contest, <kbd>Space</kbd><kbd>r</kbd><kbd>c</kbd> (receive contest) followed by clicking the extension on the contest page downloads <em>every</em> problem at once.</p>
+
+  <h2>Keys</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>p</kbd></td><td>receive one problem</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>c</kbd></td><td>receive a whole contest</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>r</kbd></td><td>compile and run all tests</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>a</kbd></td><td>add your own test case (type input, <kbd>Ctrl</kbd><kbd>s</kbd> to save)</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>e</kbd></td><td>edit a test case</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>d</kbd></td><td>delete a test case</td></tr>
+      <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>u</kbd></td><td>reopen the results window</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Inside the results window</h3>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>select a test case</td></tr>
+      <tr><td><kbd>R</kbd> / <kbd>Ctrl</kbd><kbd>r</kbd></td><td>re-run this test / all tests</td></tr>
+      <tr><td><kbd>d</kbd></td><td>toggle diff between your output and the expected output</td></tr>
+      <tr><td><kbd>i</kbd> <kbd>a</kbd> <kbd>o</kbd> <kbd>e</kbd></td><td>view input / expected answer / your output / errors</td></tr>
+      <tr><td><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>k</kbd></td><td>kill a stuck run / all runs</td></tr>
+      <tr><td><kbd>q</kbd></td><td>close</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Tricks</h2>
+  <ul>
+    <li><strong>Debug prints only locally:</strong> the compile command defines <code>LOCAL</code>, so <code>#ifdef LOCAL cerr &lt;&lt; x; #endif</code> runs on your laptop but not on the judge.</li>
+    <li><strong>Quick manual run:</strong> <kbd>Ctrl</kbd><kbd>/</kbd> opens a terminal: <code>g++ -O2 a.cpp -o a.exe; ./a.exe</code>.</li>
+    <li><strong>Overflow panic:</strong> switch every <code>int</code> to <code>ll</code> with <code>:%s/\&lt;int\&gt;/ll/gc</code>. The <code>c</code> asks before each one, so press <kbd>n</kbd> to skip <code>int main</code>.</li>
+    <li><strong>Fast fixes:</strong> change an array index with <kbd>c</kbd><kbd>i</kbd><kbd>[</kbd>, a loop bound with <kbd>f</kbd><kbd>&lt;</kbd><kbd>w</kbd><kbd>c</kbd><kbd>w</kbd>, a whole condition with <kbd>c</kbd><kbd>i</kbd><kbd>(</kbd>.</li>
+    <li><strong>Need input from a file?</strong> Add it as a test case instead. It's saved with the problem.</li>
+  </ul>
+
+  <div class="exercise">
+    <h3>Practice</h3>
+    <ol>
+      <li>Do Codeforces problem <a href="https://codeforces.com/problemset/problem/4/A" target="_blank" rel="noopener">4A Watermelon</a> with the full workflow.</li>
+      <li>Solve 5 easy CSES problems (Introductory section) entirely in Neovim.</li>
+      <li>Add a tricky test case of your own with <kbd>Space</kbd><kbd>r</kbd><kbd>a</kbd>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ 14 PLAN ============================ -->
+<section class="lesson" id="plan" data-title="Training plan">
+  <div class="eyebrow">Lesson 14</div>
+  <h1>Your 30-day training plan</h1>
+  <p class="lead">About 30 minutes a day. Tick things off as you go; your progress is saved in this browser.</p>
+
+  <h2>Week 1: Survive</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-key="w1-1"> Day 1: Lessons 0–2. Do <code>:Tutor</code> chapter 1. 15 min keybr.</label></li>
+    <li><label><input type="checkbox" data-key="w1-2"> Day 2: <code>:Tutor</code> chapter 2. 15 min keybr.</label></li>
+    <li><label><input type="checkbox" data-key="w1-3"> Day 3: Lesson 3. VimBeGood <em>hjkl</em> + <em>relative</em>. 15 min keybr.</label></li>
+    <li><label><input type="checkbox" data-key="w1-4"> Day 4: Lesson 4. VimBeGood <em>delete</em>. Write a small program in Neovim.</label></li>
+    <li><label><input type="checkbox" data-key="w1-5"> Day 5: Finish <code>:Tutor</code>. Quiz page, "Basics" level, 50 questions.</label></li>
+    <li><label><input type="checkbox" data-key="w1-6"> Day 6–7: Use Neovim for one real task (a college assignment, a note). No mouse.</label></li>
+  </ul>
+
+  <h2>Week 2: Speak Vim</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-key="w2-1"> Day 8: Lesson 5. VimBeGood <em>ci{</em>.</label></li>
+    <li><label><input type="checkbox" data-key="w2-2"> Day 9: Lesson 6. Navigate only with <kbd>s</kbd>, <kbd>f</kbd>, <kbd>/</kbd> and <kbd>*</kbd>.</label></li>
+    <li><label><input type="checkbox" data-key="w2-3"> Day 10: Lesson 7. Block-mode exercise.</label></li>
+    <li><label><input type="checkbox" data-key="w2-4"> Day 11: Lesson 8. Rename things with <code>:%s</code>.</label></li>
+    <li><label><input type="checkbox" data-key="w2-5"> Day 12: Lesson 9. Record 3 macros.</label></li>
+    <li><label><input type="checkbox" data-key="w2-6"> Day 13–14: Quiz "Editing" + "Search" levels. Check <code>:Hardtime report</code> and fix your top habit.</label></li>
+  </ul>
+
+  <h2>Week 3: Use LazyVim</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-key="w3-1"> Day 15: Lesson 10. Explore every <kbd>Space</kbd> menu.</label></li>
+    <li><label><input type="checkbox" data-key="w3-2"> Day 16: Lesson 11. Fix compile errors using only diagnostics keys.</label></li>
+    <li><label><input type="checkbox" data-key="w3-3"> Day 17: Surround + Harpoon.</label></li>
+    <li><label><input type="checkbox" data-key="w3-4"> Day 18: mini.files + Lazygit.</label></li>
+    <li><label><input type="checkbox" data-key="w3-5"> Day 19–21: Do all your coding for these days in Neovim. Quiz "LazyVim" level.</label></li>
+  </ul>
+
+  <h2>Week 4: Go fast</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox" data-key="w4-1"> Day 22: Lesson 13. Install Competitive Companion, solve 4A.</label></li>
+    <li><label><input type="checkbox" data-key="w4-2"> Day 23–25: 3 Codeforces problems a day, all in Neovim.</label></li>
+    <li><label><input type="checkbox" data-key="w4-3"> Day 26: Do a virtual contest on Codeforces using <kbd>Space</kbd><kbd>r</kbd><kbd>c</kbd>.</label></li>
+    <li><label><input type="checkbox" data-key="w4-4"> Day 27: Lesson 15. Add one custom keymap of your own.</label></li>
+    <li><label><input type="checkbox" data-key="w4-5"> Day 28: Turn off precognition (<kbd>Space</kbd><kbd>u</kbd><kbd>P</kbd>). You don't need it anymore.</label></li>
+    <li><label><input type="checkbox" data-key="w4-6"> Day 29–30: Quiz "All" level until you get a streak of 25.</label></li>
+  </ul>
+
+  <h2>Habits of fast Vim users</h2>
+  <ul>
+    <li><strong>Stay in Normal mode.</strong> Go into Insert mode, type, and get out. Don't move around in Insert mode with arrow keys.</li>
+    <li><strong>If you're repeating a key, there's a better way.</strong> <kbd>jjjjj</kbd> → <kbd>5j</kbd> or <kbd>}</kbd> or <kbd>s</kbd>. <kbd>xxxx</kbd> → <kbd>dw</kbd>.</li>
+    <li><strong>Think in text objects.</strong> "Change inside quotes" (<kbd>ci"</kbd>), not "go there, select, delete, type".</li>
+    <li><strong>Make edits repeatable</strong> so <kbd>.</kbd> can do the next one.</li>
+    <li><strong>Learn one new thing a week</strong> and use it until it's automatic. Don't try to learn everything at once.</li>
+  </ul>
+</section>
+
+<!-- ============================ 15 CUSTOMIZE ============================ -->
+<section class="lesson" id="customize" data-title="Customize & fix">
+  <div class="eyebrow">Lesson 15</div>
+  <h1>Customize and fix things</h1>
+  <p class="lead">Your config is just a few Lua files. Here's where things live and how to change them safely.</p>
+
+  <h2>Where your config lives</h2>
+  <pre><code>C:\Users\mazen\.config\nvim\
+├── init.lua               starts everything (don't touch)
+├── lazyvim.json           which LazyVim "extras" are on (edit with :LazyExtras)
+└── lua\
+    ├── config\
+    │   ├── options.lua    settings (tabs, line numbers…)
+    │   ├── keymaps.lua    your own shortcuts
+    │   └── autocmds.lua   automatic actions
+    └── plugins\
+        ├── cp.lua         competitive programming setup
+        └── learning.lua   training plugins (delete later)</code></pre>
+  <p>Open any of these quickly with <kbd>Space</kbd><kbd>f</kbd><kbd>c</kbd>. Plugins and their data live in <code>C:\Users\mazen\AppData\Local\nvim-data</code>.</p>
+
+  <h2>Add your own shortcut</h2>
+  <p>In <code>lua\config\keymaps.lua</code>:</p>
+  <pre><code>-- jk in Insert mode = Esc
+vim.keymap.set("i", "jk", "&lt;Esc&gt;", { desc = "Exit insert mode" })
+
+-- Space + r + x: compile and run the current C++ file in a terminal
+vim.keymap.set("n", "&lt;leader&gt;rx", function()
+  Snacks.terminal("g++ -std=c++17 -O2 " .. vim.fn.expand("%") .. " -o a.exe &amp;&amp; a.exe")
+end, { desc = "Compile &amp; run (manual input)" })</code></pre>
+  <p>Save and restart Neovim. The new key shows up in the <kbd>Space</kbd> menu with its description.</p>
+
+  <h2>Change a setting</h2>
+  <p>In <code>lua\config\options.lua</code>:</p>
+  <pre><code>vim.opt.relativenumber = true   -- relative line numbers (default on)
+vim.opt.wrap = false            -- don't wrap long lines
+vim.opt.scrolloff = 8           -- keep 8 lines visible above/below the cursor
+vim.opt.shiftwidth = 4          -- indent size</code></pre>
+
+  <h2>Add a plugin</h2>
+  <p>Create a new file in <code>lua\plugins\</code>, e.g. <code>extra.lua</code>:</p>
+  <pre><code>return {
+  { "author/plugin-name", opts = {} },
+}</code></pre>
+  <p>Restart. Lazy installs it. <code>:LazyExtras</code> has a curated list of extra features you can turn on with <kbd>x</kbd>, such as more languages or other tools.</p>
+
+  <h2>When something breaks</h2>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Icons show as boxes or ?</td><td>Set the terminal font to JetBrainsMono Nerd Font.</td></tr>
+      <tr><td>Something is weird</td><td><code>:checkhealth</code> lists what's wrong and how to fix it.</td></tr>
+      <tr><td>No autocomplete / errors in C++</td><td><code>:checkhealth vim.lsp</code>, then <kbd>Space</kbd><kbd>c</kbd><kbd>m</kbd> to check clangd is installed.</td></tr>
+      <tr><td><code>bits/stdc++.h</code> not found (red error)</td><td>Already handled with <code>--query-driver</code>. If it returns, restart Neovim; make sure <code>g++ --version</code> works in the terminal.</td></tr>
+      <tr><td>Plugin errors after updating</td><td><kbd>Space</kbd><kbd>l</kbd> → <kbd>R</kbd> (restore to the versions in <code>lazy-lock.json</code>).</td></tr>
+      <tr><td>Messed up the config</td><td>Your config folder can be put in git. Then you can always undo.</td></tr>
+      <tr><td>Stuck in a weird mode</td><td><kbd>Esc</kbd> <kbd>Esc</kbd>, then <code>:q!</code> if needed.</td></tr>
+      <tr><td>Precognition fails to update (Filename too long)</td><td>Run <code>git -C "$env:LOCALAPPDATA\nvim-data\lazy\precognition.nvim" config core.longpaths true</code>. Already done once.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Going further</h2>
+  <ul>
+    <li><a href="https://www.lazyvim.org" target="_blank" rel="noopener">lazyvim.org</a>: official docs, with every keymap and extra.</li>
+    <li><code>:help user-manual</code>: the Vim manual, excellent once the basics click.</li>
+    <li><em>Practical Vim</em> by Drew Neil: the best book on thinking in Vim.</li>
+    <li>Search YouTube for "LazyVim" or "Vim motions" for talks and walkthroughs.</li>
+  </ul>
+</section>
+
+<!-- ============================ QUIZ ============================ -->
+<section class="lesson" id="quiz" data-title="Quiz" data-untracked="1">
+  <div class="eyebrow">Tool</div>
+  <h1>Key drill quiz</h1>
+  <p class="lead">Type the keys for each task. Use <code>&lt;leader&gt;</code> or <code>space</code> for Space, <code>&lt;c-r&gt;</code> or <code>ctrl-r</code> for Ctrl+R, <code>&lt;esc&gt;</code> for Esc. Case matters: <code>a</code> and <code>A</code> are different commands.</p>
+
+  <div class="quiz">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="quiz-stats">Level
+        <select id="quizLevel">
+          <option value="all">All</option>
+          <option value="basics">Basics (lessons 2–3)</option>
+          <option value="editing">Editing (lessons 4–5, 7)</option>
+          <option value="search">Search, replace &amp; macros (6, 8, 9)</option>
+          <option value="lazyvim">LazyVim &amp; plugins (10–12)</option>
+          <option value="cp">Competitive programming (13)</option>
+        </select>
+      </label>
+      <span class="quiz-stats" id="quizStats">Score 0/0 · streak 0</span>
+    </div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-row">
+      <input id="quizInput" autocomplete="off" spellcheck="false" placeholder="type the keys…" aria-label="Your answer">
+      <button class="btn" id="quizCheck">Check</button>
+      <button class="btn secondary" id="quizSkip">Show answer</button>
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+  </div>
+  <div class="callout tip"><strong>Even better: practice in Neovim</strong>
+    This quiz trains memory. Real muscle memory comes from <code>:VimBeGood</code> and using Neovim every day.
+  </div>
+</section>
+
+<!-- ============================ CHEAT SHEET ============================ -->
+<section class="lesson" id="cheatsheet" data-title="Cheat sheet" data-untracked="1">
+  <div class="eyebrow">Tool</div>
+  <h1>Cheat sheet</h1>
+  <p class="lead">Everything from the course on one page. Type to filter. Print it with <kbd>Ctrl</kbd><kbd>p</kbd>.</p>
+  <input class="search" id="cheatFilter" placeholder="Filter… e.g. delete, buffer, git, test" aria-label="Filter cheat sheet">
+
+  <div class="cheat-block"><h2>Survival</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>Esc</kbd></td><td>back to Normal mode</td></tr>
+    <tr><td><code>:w</code> / <kbd>Ctrl</kbd><kbd>s</kbd></td><td>save</td></tr>
+    <tr><td><code>:q</code> / <code>:q!</code> / <code>:wq</code></td><td>quit / quit discarding / save and quit</td></tr>
+    <tr><td><kbd>u</kbd> / <kbd>Ctrl</kbd><kbd>r</kbd></td><td>undo / redo</td></tr>
+    <tr><td><kbd>i</kbd> <kbd>a</kbd> <kbd>I</kbd> <kbd>A</kbd> <kbd>o</kbd> <kbd>O</kbd></td><td>insert before / after / line start / line end / new line below / above</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Motions</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></td><td>left down up right</td></tr>
+    <tr><td><kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd></td><td>next word / back word / end of word</td></tr>
+    <tr><td><kbd>0</kbd> <kbd>^</kbd> <kbd>$</kbd></td><td>line start / first character / line end</td></tr>
+    <tr><td><kbd>gg</kbd> <kbd>G</kbd> <code>:42</code></td><td>first line / last line / line 42</td></tr>
+    <tr><td><kbd>Ctrl</kbd><kbd>d</kbd> <kbd>Ctrl</kbd><kbd>u</kbd></td><td>half page down / up</td></tr>
+    <tr><td><kbd>{</kbd> <kbd>}</kbd></td><td>previous / next blank line</td></tr>
+    <tr><td><kbd>%</kbd></td><td>matching bracket</td></tr>
+    <tr><td><kbd>Ctrl</kbd><kbd>o</kbd> <kbd>Ctrl</kbd><kbd>i</kbd></td><td>jump back / forward</td></tr>
+    <tr><td><kbd>zz</kbd></td><td>center the screen on the cursor</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Editing</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>d</kbd> <kbd>c</kbd> <kbd>y</kbd> + motion</td><td>delete / change / copy (yank)</td></tr>
+    <tr><td><kbd>dd</kbd> <kbd>cc</kbd> <kbd>yy</kbd></td><td>delete / change / copy the line</td></tr>
+    <tr><td><kbd>D</kbd> <kbd>C</kbd></td><td>delete / change to end of line</td></tr>
+    <tr><td><kbd>x</kbd> <kbd>r</kbd><code>c</code> <kbd>~</kbd> <kbd>J</kbd></td><td>delete character / replace character / toggle case / join lines</td></tr>
+    <tr><td><kbd>p</kbd> <kbd>P</kbd></td><td>paste after / before</td></tr>
+    <tr><td><kbd>.</kbd></td><td>repeat last change</td></tr>
+    <tr><td><kbd>&gt;&gt;</kbd> <kbd>&lt;&lt;</kbd></td><td>indent / un-indent line</td></tr>
+    <tr><td><kbd>gcc</kbd> / <kbd>gc</kbd> + motion</td><td>comment toggle</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Text objects</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>iw</kbd> <kbd>aw</kbd></td><td>inside / around word</td></tr>
+    <tr><td><kbd>i(</kbd> <kbd>i[</kbd> <kbd>i{</kbd> <kbd>i"</kbd> <kbd>i'</kbd> <kbd>it</kbd></td><td>inside brackets / quotes / HTML tag</td></tr>
+    <tr><td><kbd>af</kbd> <kbd>ac</kbd> <kbd>ia</kbd> <kbd>iq</kbd> <kbd>ig</kbd></td><td>function / class / argument / any quote / whole file</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Search &amp; replace</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>f</kbd><code>x</code> <kbd>t</kbd><code>x</code> <kbd>;</kbd> <kbd>,</kbd></td><td>find / till character on line, repeat</td></tr>
+    <tr><td><kbd>/</kbd><code>text</code> <kbd>n</kbd> <kbd>N</kbd></td><td>search, next, previous</td></tr>
+    <tr><td><kbd>*</kbd> <kbd>#</kbd></td><td>search word under the cursor</td></tr>
+    <tr><td><kbd>s</kbd> / <kbd>S</kbd></td><td>flash jump / flash select structure</td></tr>
+    <tr><td><code>:%s/old/new/gc</code></td><td>replace in file (confirm each)</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>s</kbd><kbd>r</kbd></td><td>search &amp; replace across files (grug-far)</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Visual, registers &amp; macros</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>v</kbd> <kbd>V</kbd> <kbd>Ctrl</kbd><kbd>v</kbd></td><td>select characters / lines / block</td></tr>
+    <tr><td><kbd>gv</kbd></td><td>reselect last selection</td></tr>
+    <tr><td><kbd>Alt</kbd><kbd>j</kbd> <kbd>Alt</kbd><kbd>k</kbd></td><td>move line(s) down / up</td></tr>
+    <tr><td><kbd>"0p</kbd></td><td>paste last yank (not last delete)</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>p</kbd></td><td>yank history</td></tr>
+    <tr><td><kbd>qq</kbd> … <kbd>q</kbd> / <kbd>@q</kbd> / <kbd>@@</kbd></td><td>record macro / play / replay</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>LazyVim</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>Space</kbd></td><td>which-key menu of everything</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>s</kbd><kbd>k</kbd></td><td>search keymaps</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>Space</kbd></td><td>find file</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>/</kbd></td><td>grep in project</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>f</kbd><kbd>r</kbd></td><td>recent files</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>e</kbd></td><td>file explorer</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>f</kbd><kbd>m</kbd></td><td>mini.files file manager</td></tr>
+    <tr><td><kbd>Shift</kbd><kbd>h</kbd> <kbd>Shift</kbd><kbd>l</kbd></td><td>previous / next buffer</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>b</kbd><kbd>d</kbd></td><td>close buffer</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>|</kbd> <kbd>Space</kbd><kbd>-</kbd></td><td>split right / below</td></tr>
+    <tr><td><kbd>Ctrl</kbd><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd></td><td>move between windows</td></tr>
+    <tr><td><kbd>Ctrl</kbd><kbd>/</kbd></td><td>toggle terminal</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>q</kbd><kbd>s</kbd></td><td>restore session</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>l</kbd> / <kbd>Space</kbd><kbd>c</kbd><kbd>m</kbd></td><td>Lazy plugin manager / Mason</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Code (LSP)</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>Ctrl</kbd><kbd>n</kbd> <kbd>Ctrl</kbd><kbd>p</kbd> <kbd>Enter</kbd></td><td>autocomplete next / previous / accept</td></tr>
+    <tr><td><kbd>gd</kbd> <kbd>gr</kbd> <kbd>K</kbd></td><td>definition / references / docs</td></tr>
+    <tr><td><kbd>]d</kbd> <kbd>[d</kbd> <kbd>]e</kbd></td><td>next / previous diagnostic / next error</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>a</kbd></td><td>code action (quick fix)</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>r</kbd></td><td>rename symbol</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>c</kbd><kbd>f</kbd></td><td>format</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>x</kbd><kbd>x</kbd></td><td>all problems (Trouble)</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Plugins</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>gsa</kbd> <kbd>gsd</kbd> <kbd>gsr</kbd></td><td>surround add / delete / replace</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>H</kbd> / <kbd>Space</kbd><kbd>h</kbd> / <kbd>Space</kbd><kbd>1</kbd>-<kbd>5</kbd></td><td>harpoon add / menu / jump</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd></td><td>lazygit</td></tr>
+    <tr><td><kbd>]h</kbd> <kbd>[h</kbd></td><td>next / previous git hunk</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>s</kbd><kbd>u</kbd></td><td>undotree</td></tr>
+    <tr><td><kbd>]t</kbd> <kbd>Space</kbd><kbd>s</kbd><kbd>t</kbd></td><td>next TODO / list TODOs</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>u</kbd><kbd>P</kbd></td><td>toggle precognition hints</td></tr>
+    <tr><td><code>:VimBeGood</code> <code>:Hardtime report</code></td><td>practice game / habit report</td></tr>
+  </tbody></table></div></div>
+
+  <div class="cheat-block"><h2>Competitive programming</h2><div class="table-scroll"><table class="keys"><tbody>
+    <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>p</kbd> / <kbd>Space</kbd><kbd>r</kbd><kbd>c</kbd></td><td>receive problem / contest test</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>r</kbd></td><td>run all tests</td></tr>
+    <tr><td><kbd>Space</kbd><kbd>r</kbd><kbd>a</kbd> <kbd>r</kbd><kbd>e</kbd> <kbd>r</kbd><kbd>d</kbd></td><td>add / edit / delete test case</td></tr>
+    <tr><td>results: <kbd>R</kbd> <kbd>Ctrl</kbd><kbd>r</kbd> <kbd>d</kbd> <kbd>q</kbd></td><td>re-run test / re-run all / diff / close</td></tr>
+    <tr><td><kbd>yig</kbd></td><td>copy whole file to submit</td></tr>
+  </tbody></table></div></div>
+</section>
+
+</main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
