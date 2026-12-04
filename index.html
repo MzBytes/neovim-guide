@@ -997,7 +997,7 @@ vim.opt.shiftwidth = 4          -- indent size</code></pre>
       <tr><td>Icons show as boxes or ?</td><td>Set the terminal font to JetBrainsMono Nerd Font.</td></tr>
       <tr><td>Something is weird</td><td><code>:checkhealth</code> lists what's wrong and how to fix it.</td></tr>
       <tr><td>No autocomplete / errors in C++</td><td><code>:checkhealth vim.lsp</code>, then <kbd>Space</kbd><kbd>c</kbd><kbd>m</kbd> to check clangd is installed.</td></tr>
-      <tr><td><code>bits/stdc++.h</code> not found (red error)</td><td>Already handled with <code>--query-driver</code>. If it returns, restart Neovim; make sure <code>g++ --version</code> works in the terminal.</td></tr>
+      <tr><td><code>bits/stdc++.h</code> not found (red error)</td><td>Already handled: <code>C:\Users\mazen\AppData\Local\clangd\config.yaml</code> tells clangd to use <code>g++</code>. If it comes back, make sure <code>g++ --version</code> works in a new terminal, then restart Neovim.</td></tr>
       <tr><td>Plugin errors after updating</td><td><kbd>Space</kbd><kbd>l</kbd> → <kbd>R</kbd> (restore to the versions in <code>lazy-lock.json</code>).</td></tr>
       <tr><td>Messed up the config</td><td>Your config folder can be put in git. Then you can always undo.</td></tr>
       <tr><td>Stuck in a weird mode</td><td><kbd>Esc</kbd> <kbd>Esc</kbd>, then <code>:q!</code> if needed.</td></tr>
