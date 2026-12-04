@@ -331,8 +331,8 @@ table.keys td:first-child { white-space: nowrap; width: 1%; }
 
 .checklist { list-style: none; padding-left: 0; }
 .checklist li { padding: 4px 0; }
-.checklist label { cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
-.checklist input { margin-top: 6px; accent-color: var(--accent-2); }
+.checklist label { cursor: pointer; display: block; position: relative; padding-left: 28px; }
+.checklist input { position: absolute; left: 0; top: 6px; margin: 0; accent-color: var(--accent-2); }
 
 /* ---------- mobile ---------- */
 @media (max-width: 900px) {
