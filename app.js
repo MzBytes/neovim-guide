@@ -259,6 +259,25 @@
     pick();
   }
 
+  /* ---------- copy buttons on code blocks ---------- */
+  document.querySelectorAll("pre").forEach((pre) => {
+    const btn = document.createElement("button");
+    btn.className = "copy-btn";
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", async () => {
+      const text = pre.querySelector("code")?.innerText ?? pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied!";
+      } catch {
+        btn.textContent = "Select & Ctrl+C";
+      }
+      setTimeout(() => (btn.textContent = "Copy"), 1500);
+    });
+    pre.appendChild(btn);
+  });
+
   /* ---------- start ---------- */
   renderProgress();
   const initial = location.hash.slice(1) || store.get("nvg-last", lessons[0].id);
