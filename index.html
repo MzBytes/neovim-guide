@@ -6,7 +6,7 @@
 <title>Neovim From Zero</title>
 <meta name="description" content="A step-by-step course for learning Neovim, LazyVim and its plugins, from never having used Vim to using it like a pro, including competitive programming.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237aa2f7'/><text x='16' y='22' font-size='16' font-family='monospace' font-weight='700' text-anchor='middle' fill='%230f1117'>N</text></svg>">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -28,6 +28,7 @@
   <nav class="nav">
     <div class="nav-group"><h4>Start</h4>
       <a href="#welcome"><span class="num">0</span>Welcome &amp; roadmap</a>
+      <a href="#setup"><span class="num">⚙</span>Setup</a>
       <a href="#typing"><span class="num">1</span>Typing foundations</a>
     </div>
     <div class="nav-group"><h4>Vim core</h4>
@@ -71,29 +72,12 @@
   <h2>What is Neovim, and what is LazyVim?</h2>
   <ul>
     <li><strong>Neovim</strong> is a text editor you control almost entirely with the keyboard. Instead of reaching for the mouse, you type short commands like <kbd>d</kbd><kbd>w</kbd> ("delete word"). Once these become muscle memory you edit code at the speed you think.</li>
-    <li><strong>LazyVim</strong> is a ready-made setup for Neovim. It adds a file explorer, fuzzy search, autocomplete, error checking, git tools and a menu that shows you every shortcut. It's already installed on your laptop.</li>
+    <li><strong>LazyVim</strong> is a ready-made setup for Neovim. It adds a file explorer, fuzzy search, autocomplete, error checking, git tools and a menu that shows you every shortcut.</li>
     <li><strong>Plugins</strong> are add-ons. LazyVim manages them with a plugin manager called <em>lazy.nvim</em>, and you open its window with <kbd>Space</kbd><kbd>l</kbd>.</li>
   </ul>
 
-  <h2>What's installed on your laptop</h2>
-  <div class="table-scroll"><table class="keys">
-    <thead><tr><th>Thing</th><th>What it's for</th></tr></thead>
-    <tbody>
-      <tr><td><code>nvim</code></td><td>Neovim itself. Type <code>nvim</code> in any terminal.</td></tr>
-      <tr><td>LazyVim config</td><td>Lives in <code>C:\Users\mazen\.config\nvim</code> (your system sets <code>XDG_CONFIG_HOME</code> there).</td></tr>
-      <tr><td><code>g++</code> (WinLibs)</td><td>C++ compiler for competitive programming.</td></tr>
-      <tr><td>clangd, pyright, ruff</td><td>"Language servers" that give autocomplete and error checking for C++ and Python.</td></tr>
-      <tr><td>ripgrep, fd</td><td>Super-fast search tools LazyVim uses to find files and text.</td></tr>
-      <tr><td>lazygit</td><td>A visual git interface, opened with <kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd>.</td></tr>
-      <tr><td>Node.js</td><td>Needed by some language servers.</td></tr>
-      <tr><td>JetBrainsMono Nerd Font</td><td>A font with icons. Set it as your terminal font (see below).</td></tr>
-      <tr><td>competitest.nvim</td><td>Runs your solution against test cases in one keypress.</td></tr>
-      <tr><td>precognition, hardtime, vim-be-good</td><td>Training plugins: motion hints, a habit coach and a practice game.</td></tr>
-    </tbody>
-  </table></div>
-
-  <div class="callout warn"><strong>Do this once: set the font</strong>
-    Open Windows Terminal → <kbd>Ctrl</kbd><kbd>,</kbd> (Settings) → your PowerShell profile → <em>Appearance</em> → <em>Font face</em> → choose <strong>JetBrainsMono Nerd Font</strong> → Save. Without it you'll see little boxes instead of icons. (You also have WezTerm installed; it already ships with a Nerd Font fallback.)
+  <div class="callout warn"><strong>First: install everything</strong>
+    The next page, <a href="#setup" data-go="setup">Setup</a>, installs Neovim, LazyVim, the plugins this course uses and a C++ compiler, step by step with copy-paste commands. It takes about 15 minutes. Do it before lesson 1.
   </div>
 
   <h2>The roadmap</h2>
@@ -107,6 +91,172 @@
   <div class="callout tip"><strong>The one rule</strong>
     For the first two weeks, <em>it will be slower than VS Code</em>. That's normal. Everyone goes through it. By week three you'll match your old speed, and after that you'll pass it.
   </div>
+</section>
+
+<!-- ============================ SETUP ============================ -->
+<section class="lesson" id="setup" data-title="Setup">
+  <div class="eyebrow">Setup</div>
+  <h1>Install Neovim, LazyVim and the plugins</h1>
+  <p class="lead">Follow these steps once. Commands are for <strong>Windows</strong> (PowerShell). Notes for macOS and Linux are at the end of each step. Every code box has a copy button.</p>
+
+  <h2>Step 1: A good terminal</h2>
+  <p>Use <strong>Windows Terminal</strong> (preinstalled on Windows 11) with <strong>PowerShell 7</strong> as the shell. The old Command Prompt works, but PowerShell 7 has better colors, autocomplete and scripting. Open Windows Terminal and run:</p>
+  <pre><code>winget install --id Microsoft.WindowsTerminal -e
+winget install --id Microsoft.PowerShell -e</code></pre>
+  <p>Then in Windows Terminal: <kbd>Ctrl</kbd><kbd>,</kbd> → <em>Startup</em> → <em>Default profile</em> → <strong>PowerShell</strong> (the one with the black icon, not "Windows PowerShell") → Save.</p>
+  <p class="callout"><strong>macOS / Linux</strong> Your built-in terminal is fine. Popular upgrades: WezTerm, Kitty, Ghostty, or iTerm2 on macOS.</p>
+
+  <h2>Step 2: Install the tools</h2>
+  <p>Run each line. Close and reopen the terminal afterwards so it picks up the new programs.</p>
+  <pre><code>winget install --id Neovim.Neovim -e
+winget install --id Git.Git -e
+winget install --id BurntSushi.ripgrep.MSVC -e
+winget install --id sharkdp.fd -e
+winget install --id JesseDuffield.lazygit -e
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id BrechtSanders.WinLibs.POSIX.UCRT -e
+winget install --id DEVCOM.JetBrainsMonoNerdFont -e</code></pre>
+  <div class="table-scroll"><table class="keys">
+    <thead><tr><th>Tool</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Neovim</td><td>The editor.</td></tr>
+      <tr><td>Git</td><td>Downloads plugins; version control.</td></tr>
+      <tr><td>ripgrep, fd</td><td>Very fast text and file search, used by LazyVim's finders.</td></tr>
+      <tr><td>lazygit</td><td>Visual git interface (<kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd>).</td></tr>
+      <tr><td>Node.js</td><td>Some language servers (like Python's pyright) need it.</td></tr>
+      <tr><td>WinLibs (<code>g++</code>)</td><td>C++ compiler for competitive programming. Also builds syntax-highlighting parsers.</td></tr>
+      <tr><td>Nerd Font</td><td>A font with icons.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Check it worked in a <em>new</em> terminal: <code>nvim --version</code> and <code>g++ --version</code> should both print a version.</p>
+  <p class="callout"><strong>macOS</strong> <code>brew install neovim git ripgrep fd lazygit node</code>, plus <code>xcode-select --install</code> for the compiler and <code>brew install --cask font-jetbrains-mono-nerd-font</code>.<br><strong>Linux</strong> install the same tools with your package manager (<code>build-essential</code> / <code>gcc</code> for the compiler). Make sure Neovim is version 0.10 or newer.</p>
+
+  <h2>Step 3: Set the font</h2>
+  <p>Windows Terminal: <kbd>Ctrl</kbd><kbd>,</kbd> → <em>Profiles</em> → <em>Defaults</em> → <em>Appearance</em> → <em>Font face</em> → <strong>JetBrainsMono Nerd Font</strong> → Save. Without it you'll see little boxes instead of icons.</p>
+
+  <h2>Step 4: Install LazyVim</h2>
+  <p>Some plugins have very long file names, which Windows rejects unless you allow it. Run this once:</p>
+  <pre><code>git config --global core.longpaths true</code></pre>
+  <p>If you've used Neovim before, back up your old config first:</p>
+  <pre><code>Move-Item $env:LOCALAPPDATA\nvim $env:LOCALAPPDATA\nvim.bak -ErrorAction SilentlyContinue
+Move-Item $env:LOCALAPPDATA\nvim-data $env:LOCALAPPDATA\nvim-data.bak -ErrorAction SilentlyContinue</code></pre>
+  <p>Download the LazyVim starter config:</p>
+  <pre><code>git clone https://github.com/LazyVim/starter $env:LOCALAPPDATA\nvim
+Remove-Item $env:LOCALAPPDATA\nvim\.git -Recurse -Force</code></pre>
+  <p>Now run <code>nvim</code>. The first start downloads all plugins. Wait until it finishes, then quit with <code>:qa</code> and start it again. You should see the LazyVim dashboard with a big logo.</p>
+  <p class="callout"><strong>macOS / Linux</strong> the config folder is <code>~/.config/nvim</code>:<br><code>git clone https://github.com/LazyVim/starter ~/.config/nvim &amp;&amp; rm -rf ~/.config/nvim/.git</code></p>
+  <div class="callout tip"><strong>Where is my config folder?</strong>
+    Inside Neovim, run <code>:echo stdpath("config")</code>. Every file path in this course that starts with <code>lua\</code> is inside that folder. If you've set the <code>XDG_CONFIG_HOME</code> environment variable, Neovim uses that location instead of the default.
+  </div>
+
+  <h2>Step 5: Turn on the extras this course uses</h2>
+  <p>In Neovim, run <code>:LazyExtras</code>. Move to each of these lines and press <kbd>x</kbd> to enable it:</p>
+  <ul>
+    <li><code>coding.mini-surround</code>: add/change/delete brackets and quotes</li>
+    <li><code>coding.yanky</code>: clipboard history</li>
+    <li><code>editor.harpoon2</code>: jump between your favorite files</li>
+    <li><code>editor.inc-rename</code>: rename with live preview</li>
+    <li><code>editor.mini-files</code>: file manager you edit like text</li>
+    <li><code>lang.clangd</code>: C/C++ support</li>
+    <li><code>lang.python</code>, <code>lang.json</code>, <code>lang.markdown</code>: more languages</li>
+    <li><code>util.mini-hipatterns</code>: show colors like <code>#ff0000</code></li>
+  </ul>
+  <p>Restart Neovim. Language servers (like clangd) install automatically in the background. Watch them with <code>:Mason</code>.</p>
+
+  <h2>Step 6: Add the competitive programming plugin</h2>
+  <p>Create a file <code>lua\plugins\cp.lua</code> in your config folder. In Neovim: <code>:e</code> + the path, or create it with <kbd>Space</kbd><kbd>e</kbd>, then <kbd>a</kbd>. Paste this:</p>
+  <pre><code>-- Competitive programming: fetch problems, compile, run all tests with one key.
+-- Change cp_dir to wherever you want your solutions, e.g. "D:/CP".
+local cp_dir = vim.fs.normalize("~/cp")
+
+return {
+  {
+    "xeluxee/competitest.nvim",
+    dependencies = "MunifTanjim/nui.nvim",
+    cmd = "CompetiTest",
+    opts = {
+      compile_command = {
+        cpp = { exec = "g++", args = { "-std=c++17", "-O2", "-Wall", "-DLOCAL", "$(FNAME)", "-o", "$(FNOEXT).exe" } },
+      },
+      run_command = {
+        cpp = { exec = "./$(FNOEXT).exe" },
+      },
+      received_problems_path = cp_dir .. "/$(JUDGE)/$(CONTEST)/$(PROBLEM).$(FEXT)",
+      received_contests_directory = cp_dir .. "/$(JUDGE)/$(CONTEST)",
+      received_files_extension = "cpp",
+      template_file = cp_dir .. "/template.$(FEXT)",
+      evaluate_template_modifiers = true,
+      testcases_use_single_file = true,
+    },
+    keys = {
+      { "&lt;leader&gt;r", "", desc = "+competitive" },
+      { "&lt;leader&gt;rr", "&lt;cmd&gt;CompetiTest run&lt;cr&gt;", desc = "Run all tests" },
+      { "&lt;leader&gt;ra", "&lt;cmd&gt;CompetiTest add_testcase&lt;cr&gt;", desc = "Add testcase" },
+      { "&lt;leader&gt;re", "&lt;cmd&gt;CompetiTest edit_testcase&lt;cr&gt;", desc = "Edit testcase" },
+      { "&lt;leader&gt;rd", "&lt;cmd&gt;CompetiTest delete_testcase&lt;cr&gt;", desc = "Delete testcase" },
+      { "&lt;leader&gt;rp", "&lt;cmd&gt;CompetiTest receive problem&lt;cr&gt;", desc = "Receive problem" },
+      { "&lt;leader&gt;rc", "&lt;cmd&gt;CompetiTest receive contest&lt;cr&gt;", desc = "Receive contest" },
+      { "&lt;leader&gt;ru", "&lt;cmd&gt;CompetiTest show_ui&lt;cr&gt;", desc = "Show results UI" },
+    },
+  },
+}</code></pre>
+  <p>On macOS/Linux, drop the <code>.exe</code> in both places.</p>
+
+  <h3>Your solution template</h3>
+  <p>Create the folder you chose (default: a <code>cp</code> folder in your home folder) and save this as <code>template.cpp</code> inside it:</p>
+  <pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+
+void solve() {
+
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t = 1;
+    // cin &gt;&gt; t;
+    while (t--) solve();
+    return 0;
+}</code></pre>
+
+  <h3>Windows only: let clangd find bits/stdc++.h</h3>
+  <p>clangd (the C++ language server) doesn't know about MinGW's headers by default, so it shows <code>'bits/stdc++.h' file not found</code>. Tell it to use <code>g++</code>:</p>
+  <pre><code>New-Item -ItemType Directory -Force $env:LOCALAPPDATA\clangd | Out-Null
+"CompileFlags:`n  Compiler: g++`n  Add: [-std=c++17, -Wall]" | Set-Content $env:LOCALAPPDATA\clangd\config.yaml</code></pre>
+
+  <h2>Step 7: Add the training plugins</h2>
+  <p>Create <code>lua\plugins\learning.lua</code>. These help you learn, and you'll delete them once you're fluent:</p>
+  <pre><code>return {
+  -- Hints showing where motions jump (toggle with Space u P)
+  {
+    "tris203/precognition.nvim",
+    event = "VeryLazy",
+    opts = { startVisible = true },
+    keys = {
+      { "&lt;leader&gt;uP", function() require("precognition").toggle() end, desc = "Toggle motion hints" },
+    },
+  },
+  -- Coach that hints when you use slow habits (e.g. pressing j j j j)
+  {
+    "m4xshen/hardtime.nvim",
+    event = "VeryLazy",
+    dependencies = { "MunifTanjim/nui.nvim" },
+    opts = { restriction_mode = "hint", disable_mouse = false },
+  },
+  -- Practice game: run :VimBeGood
+  { "ThePrimeagen/vim-be-good", cmd = "VimBeGood" },
+}</code></pre>
+
+  <h2>Step 8: Check everything</h2>
+  <ol>
+    <li>Restart Neovim and wait for the plugins to install.</li>
+    <li>Run <code>:checkhealth</code> and look for red <strong>ERROR</strong> lines. Warnings are usually fine.</li>
+    <li>Open your <code>template.cpp</code>. After a few seconds there should be no red errors, and <kbd>K</kbd> on <code>cin</code> shows documentation.</li>
+    <li>Run <code>:VimBeGood</code>. If a game menu appears, the training plugins work.</li>
+  </ol>
+  <div class="callout tip"><strong>Done!</strong> Move on to lesson 1. Lesson 15 explains how the config files work if you want to change anything.</div>
 </section>
 
 <!-- ============================ 1 TYPING ============================ -->
@@ -281,7 +431,7 @@ nvim .               # open the current folder</code></pre>
   <div class="exercise">
     <h3>Practice</h3>
     <ol>
-      <li>Open any long file (try one of your OSPF configs). Move only with <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>$</kbd> <kbd>gg</kbd> <kbd>G</kbd> and counts for 10 minutes.</li>
+      <li>Open any long file (any code or text file you have). Move only with <kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd> <kbd>0</kbd> <kbd>$</kbd> <kbd>gg</kbd> <kbd>G</kbd> and counts for 10 minutes.</li>
       <li>Play <code>:VimBeGood</code> → choose <em>hjkl</em>, then <em>relative</em>. Do a few rounds of each.</li>
       <li>Challenge: unplug your mouse for one coding session.</li>
     </ol>
@@ -660,8 +810,8 @@ nvim .               # open the current folder</code></pre>
   <div class="exercise">
     <h3>Practice</h3>
     <ol>
-      <li><code>cd "D:\College Projects\OSPF-Multi-Area-Project"</code> then <code>nvim .</code>. Find a router config with <kbd>Space</kbd><kbd>Space</kbd>.</li>
-      <li>Search for <code>area</code> across the project with <kbd>Space</kbd><kbd>/</kbd>.</li>
+      <li><code>cd</code> into any project folder of yours, then run <code>nvim .</code>. Find a file by name with <kbd>Space</kbd><kbd>Space</kbd>.</li>
+      <li>Search for a word that appears in several files with <kbd>Space</kbd><kbd>/</kbd>.</li>
       <li>Open two files side by side with <kbd>Space</kbd><kbd>|</kbd> and move between them with <kbd>Ctrl</kbd><kbd>h</kbd>/<kbd>Ctrl</kbd><kbd>l</kbd>.</li>
       <li>Press <kbd>Space</kbd> and spend 5 minutes just reading the menus.</li>
     </ol>
@@ -732,7 +882,7 @@ nvim .               # open the current folder</code></pre>
   <div class="exercise">
     <h3>Practice</h3>
     <ol>
-      <li>Open <code>C:\Users\mazen\cp\template.cpp</code>. Type a deliberate error (e.g. <code>int x = "a";</code>) and see the diagnostic. Jump to it with <kbd>]</kbd><kbd>d</kbd>.</li>
+      <li>Open the <code>template.cpp</code> you made in Setup. Type a deliberate error (e.g. <code>int x = "a";</code>) and see the diagnostic. Jump to it with <kbd>]</kbd><kbd>d</kbd>.</li>
       <li>Put the cursor on <code>cin</code> and press <kbd>K</kbd>, then <kbd>gd</kbd>, then <kbd>Ctrl</kbd><kbd>o</kbd> to come back.</li>
       <li>Rename <code>solve</code> to <code>run</code> with <kbd>Space</kbd><kbd>c</kbd><kbd>r</kbd>.</li>
     </ol>
@@ -805,7 +955,7 @@ nvim .               # open the current folder</code></pre>
     <li><strong>hardtime</strong>: shows a hint when you do something slow, like pressing <kbd>j</kbd> many times. <code>:Hardtime toggle</code> switches it off. <code>:Hardtime report</code> shows your worst habits.</li>
     <li><strong>vim-be-good</strong>: practice games. Run <code>:VimBeGood</code> in an empty buffer.</li>
   </ul>
-  <p>When you feel fluent, delete <code>C:\Users\mazen\.config\nvim\lua\plugins\learning.lua</code> and restart Neovim.</p>
+  <p>When you feel fluent, delete <code>lua\plugins\learning.lua</code> from your config folder and restart Neovim.</p>
 
   <div class="exercise">
     <h3>Practice</h3>
@@ -813,7 +963,7 @@ nvim .               # open the current folder</code></pre>
       <li>Surround a word with quotes, change them to parentheses, then delete them.</li>
       <li>Open 3 files, harpoon each, and switch with <kbd>Space</kbd><kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>.</li>
       <li>Create a folder and two files using only mini.files.</li>
-      <li>Make a change in your OSPF repo and look at it with <kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd> (don't commit if you don't want to; <kbd>q</kbd> to exit).</li>
+      <li>Make a change in any git repository of yours and look at it with <kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd> (don't commit if you don't want to; <kbd>q</kbd> to exit).</li>
     </ol>
   </div>
 </section>
@@ -827,10 +977,10 @@ nvim .               # open the current folder</code></pre>
   <h2>One-time setup</h2>
   <ul class="checklist">
     <li><label><input type="checkbox" data-key="cp-ext"> Install the <strong>Competitive Companion</strong> extension in your browser (Chrome Web Store or Firefox Add-ons).</label></li>
-    <li><label><input type="checkbox" data-key="cp-font"> Set your terminal font to JetBrainsMono Nerd Font (lesson 0).</label></li>
-    <li><label><input type="checkbox" data-key="cp-template"> Look at your template: <code>C:\Users\mazen\cp\template.cpp</code>. Edit it to your taste (add your favorite macros).</label></li>
+    <li><label><input type="checkbox" data-key="cp-font"> Set your terminal font to JetBrainsMono Nerd Font (Setup, step 3).</label></li>
+    <li><label><input type="checkbox" data-key="cp-template"> Complete steps 6 and 7 of <a href="#setup" data-go="setup">Setup</a>, then edit your <code>template.cpp</code> to your taste (add your favorite macros).</label></li>
   </ul>
-  <p>Everything else is already configured: <code>g++ -std=c++17 -O2 -Wall</code>, problems saved to <code>C:\Users\mazen\cp\&lt;judge&gt;\&lt;contest&gt;\</code>, and the template is auto-inserted.</p>
+  <p>With that config: code compiles with <code>g++ -std=c++17 -O2 -Wall</code>, problems are saved to <code>&lt;your cp folder&gt;\&lt;judge&gt;\&lt;contest&gt;\</code>, and the template is inserted automatically.</p>
 
   <h2>The workflow</h2>
   <ol>
@@ -873,7 +1023,7 @@ nvim .               # open the current folder</code></pre>
 
   <h2>Tricks</h2>
   <ul>
-    <li><strong>Debug prints only locally:</strong> the compile command defines <code>LOCAL</code>, so <code>#ifdef LOCAL cerr &lt;&lt; x; #endif</code> runs on your laptop but not on the judge.</li>
+    <li><strong>Debug prints only locally:</strong> the compile command defines <code>LOCAL</code>, so <code>#ifdef LOCAL cerr &lt;&lt; x; #endif</code> runs on your computer but not on the judge.</li>
     <li><strong>Quick manual run:</strong> <kbd>Ctrl</kbd><kbd>/</kbd> opens a terminal: <code>g++ -O2 a.cpp -o a.exe; ./a.exe</code>.</li>
     <li><strong>Overflow panic:</strong> switch every <code>int</code> to <code>ll</code> with <code>:%s/\&lt;int\&gt;/ll/gc</code>. The <code>c</code> asks before each one, so press <kbd>n</kbd> to skip <code>int main</code>.</li>
     <li><strong>Fast fixes:</strong> change an array index with <kbd>c</kbd><kbd>i</kbd><kbd>[</kbd>, a loop bound with <kbd>f</kbd><kbd>&lt;</kbd><kbd>w</kbd><kbd>c</kbd><kbd>w</kbd>, a whole condition with <kbd>c</kbd><kbd>i</kbd><kbd>(</kbd>.</li>
@@ -903,7 +1053,7 @@ nvim .               # open the current folder</code></pre>
     <li><label><input type="checkbox" data-key="w1-3"> Day 3: Lesson 3. VimBeGood <em>hjkl</em> + <em>relative</em>. 15 min keybr.</label></li>
     <li><label><input type="checkbox" data-key="w1-4"> Day 4: Lesson 4. VimBeGood <em>delete</em>. Write a small program in Neovim.</label></li>
     <li><label><input type="checkbox" data-key="w1-5"> Day 5: Finish <code>:Tutor</code>. Quiz page, "Basics" level, 50 questions.</label></li>
-    <li><label><input type="checkbox" data-key="w1-6"> Day 6–7: Use Neovim for one real task (a college assignment, a note). No mouse.</label></li>
+    <li><label><input type="checkbox" data-key="w1-6"> Day 6–7: Use Neovim for one real task (an assignment, notes, a small script). No mouse.</label></li>
   </ul>
 
   <h2>Week 2: Speak Vim</h2>
@@ -952,7 +1102,8 @@ nvim .               # open the current folder</code></pre>
   <p class="lead">Your config is just a few Lua files. Here's where things live and how to change them safely.</p>
 
   <h2>Where your config lives</h2>
-  <pre><code>C:\Users\mazen\.config\nvim\
+  <p>Find the folder with <code>:echo stdpath("config")</code>. By default it's <code>%LOCALAPPDATA%\nvim</code> on Windows and <code>~/.config/nvim</code> on macOS/Linux.</p>
+  <pre><code>nvim\
 ├── init.lua               starts everything (don't touch)
 ├── lazyvim.json           which LazyVim "extras" are on (edit with :LazyExtras)
 └── lua\
@@ -963,7 +1114,7 @@ nvim .               # open the current folder</code></pre>
     └── plugins\
         ├── cp.lua         competitive programming setup
         └── learning.lua   training plugins (delete later)</code></pre>
-  <p>Open any of these quickly with <kbd>Space</kbd><kbd>f</kbd><kbd>c</kbd>. Plugins and their data live in <code>C:\Users\mazen\AppData\Local\nvim-data</code>.</p>
+  <p>Open any of these quickly with <kbd>Space</kbd><kbd>f</kbd><kbd>c</kbd>. Plugins and their data live in <code>:echo stdpath("data")</code>: <code>%LOCALAPPDATA%\nvim-data</code> on Windows, <code>~/.local/share/nvim</code> on macOS/Linux.</p>
 
   <h2>Add your own shortcut</h2>
   <p>In <code>lua\config\keymaps.lua</code>:</p>
@@ -997,11 +1148,11 @@ vim.opt.shiftwidth = 4          -- indent size</code></pre>
       <tr><td>Icons show as boxes or ?</td><td>Set the terminal font to JetBrainsMono Nerd Font.</td></tr>
       <tr><td>Something is weird</td><td><code>:checkhealth</code> lists what's wrong and how to fix it.</td></tr>
       <tr><td>No autocomplete / errors in C++</td><td><code>:checkhealth vim.lsp</code>, then <kbd>Space</kbd><kbd>c</kbd><kbd>m</kbd> to check clangd is installed.</td></tr>
-      <tr><td><code>bits/stdc++.h</code> not found (red error)</td><td>Already handled: <code>C:\Users\mazen\AppData\Local\clangd\config.yaml</code> tells clangd to use <code>g++</code>. If it comes back, make sure <code>g++ --version</code> works in a new terminal, then restart Neovim.</td></tr>
+      <tr><td><code>bits/stdc++.h</code> not found (red error)</td><td>On Windows, do the clangd step in <a href="#setup" data-go="setup">Setup</a> (step 6). Then make sure <code>g++ --version</code> works in a new terminal, and restart Neovim.</td></tr>
       <tr><td>Plugin errors after updating</td><td><kbd>Space</kbd><kbd>l</kbd> → <kbd>R</kbd> (restore to the versions in <code>lazy-lock.json</code>).</td></tr>
       <tr><td>Messed up the config</td><td>Your config folder can be put in git. Then you can always undo.</td></tr>
       <tr><td>Stuck in a weird mode</td><td><kbd>Esc</kbd> <kbd>Esc</kbd>, then <code>:q!</code> if needed.</td></tr>
-      <tr><td>Precognition fails to update (Filename too long)</td><td>Run <code>git -C "$env:LOCALAPPDATA\nvim-data\lazy\precognition.nvim" config core.longpaths true</code>. Already done once.</td></tr>
+      <tr><td>A plugin fails to install with "Filename too long" (Windows)</td><td>Run <code>git config --global core.longpaths true</code>, then <kbd>Space</kbd><kbd>l</kbd> → <kbd>I</kbd> to install again.</td></tr>
     </tbody>
   </table></div>
 
@@ -1159,6 +1310,6 @@ vim.opt.shiftwidth = 4          -- indent size</code></pre>
 </main>
 </div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
