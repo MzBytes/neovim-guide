@@ -42,25 +42,6 @@ A step-by-step Neovim + LazyVim course for people who have never touched Vim.
 | **Go pro** | Competitive programming · 30-day plan · Customize and fix |
 | **Tools** | Key drill quiz · Cheat sheet |
 
-## A closer look
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/grammar.png" alt="Lesson on the editing language: verb, count and motion"></td>
-    <td width="50%"><img src="docs/quiz.png" alt="Key drill quiz"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Lessons</b> that explain how commands fit together</td>
-    <td align="center"><b>Quiz</b> to drill the keys into memory</td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src="docs/cheatsheet.png" alt="Filterable cheat sheet" width="70%"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><b>Cheat sheet</b> with a live filter</td>
-  </tr>
-</table>
-
 ## Getting started
 
 Open the **[live site](https://mzbytes.github.io/neovim-guide/)**, go through **Setup**, then take one lesson at a time.
@@ -84,7 +65,7 @@ neovim-guide/
 ├── index.html   # all the lessons
 ├── style.css    # themes and layout
 ├── app.js       # progress, quiz, cheat sheet filter
-└── docs/        # screenshots for this page
+└── docs/        # screenshot for this page
 ```
 
 <div align="center">
