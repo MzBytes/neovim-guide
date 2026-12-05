@@ -31,7 +31,6 @@ A step-by-step Neovim + LazyVim course for people who have never touched Vim.
 | 🔎 **Cheat sheet** | Every key from the course on one page, filterable and printable |
 | ✅ **Saved progress** | Mark lessons as done and pick up where you left off |
 | 🌗 **Tokyo Night themes** | The LazyVim look, in dark (Moon) or light (Day) |
-| 🧭 **Mouse or keyboard** | Click around, or press <kbd>Space</kbd> for the menu |
 
 ## The roadmap
 
