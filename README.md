@@ -16,7 +16,7 @@ A step-by-step Neovim + LazyVim course for people who have never touched Vim.
 <br>
 
 <a href="https://mzbytes.github.io/neovim-guide/">
-  <img src="docs/welcome.png" alt="Welcome page of the course, with the lesson list and progress bar" width="850">
+  <img src="docs/welcome.png" alt="Start screen of the course, styled like LazyVim, with the file explorer and status line" width="850">
 </a>
 
 </div>
@@ -30,7 +30,8 @@ A step-by-step Neovim + LazyVim course for people who have never touched Vim.
 | ⌨️ **Key drill quiz** | Type the keys for each task and build a streak |
 | 🔎 **Cheat sheet** | Every key from the course on one page, filterable and printable |
 | ✅ **Saved progress** | Mark lessons as done and pick up where you left off |
-| 🌗 **Dark and light themes** | Use whichever is easier on your eyes |
+| 🌗 **Tokyo Night themes** | The LazyVim look, in dark (Moon) or light (Day) |
+| 🧭 **Mouse or keyboard** | Click around, or press <kbd>Space</kbd> for the menu |
 
 ## The roadmap
 

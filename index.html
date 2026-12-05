@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neovim From Zero</title>
 <meta name="description" content="A step-by-step course for learning Neovim, LazyVim and its plugins, from never having used Vim to using it like a pro, including competitive programming.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237aa2f7'/><text x='16' y='22' font-size='16' font-family='monospace' font-weight='700' text-anchor='middle' fill='%230f1117'>N</text></svg>">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23222436'/><text x='16' y='23' font-size='20' font-family='monospace' font-weight='700' text-anchor='middle' fill='%2382aaff'>N</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -17,44 +20,39 @@
 
 <div class="layout">
 <aside class="sidebar">
-  <div class="brand"><span class="logo">N</span> Neovim From Zero</div>
-  <div style="color:var(--muted);font-size:.85rem">From "how do I quit?" to pro.</div>
-
-  <div class="progress-wrap">
-    <div class="progress-label"><span>Your progress</span><span id="progressText">0 / 0</span></div>
-    <div class="progress-bar"><span id="progressFill"></span></div>
-  </div>
+  <div class="explorer-title">Explorer</div>
+  <div class="root">neovim-guide</div>
 
   <nav class="nav">
-    <div class="nav-group"><h4>Start</h4>
-      <a href="#welcome"><span class="num">0</span>Welcome &amp; roadmap</a>
-      <a href="#setup"><span class="num">⚙</span>Setup</a>
-      <a href="#typing"><span class="num">1</span>Typing foundations</a>
-    </div>
-    <div class="nav-group"><h4>Vim core</h4>
-      <a href="#modes"><span class="num">2</span>Open, quit &amp; modes</a>
-      <a href="#motions"><span class="num">3</span>Moving around</a>
-      <a href="#grammar"><span class="num">4</span>The editing language</a>
-      <a href="#textobjects"><span class="num">5</span>Text objects</a>
-      <a href="#search"><span class="num">6</span>Search &amp; jump</a>
-      <a href="#visual"><span class="num">7</span>Visual mode</a>
-      <a href="#commandline"><span class="num">8</span>Commands &amp; replace</a>
-      <a href="#registers"><span class="num">9</span>Copy, registers &amp; macros</a>
-    </div>
-    <div class="nav-group"><h4>LazyVim</h4>
-      <a href="#lazyvim"><span class="num">10</span>LazyVim essentials</a>
-      <a href="#coding"><span class="num">11</span>Coding with LSP</a>
-      <a href="#plugins"><span class="num">12</span>Plugin power pack</a>
-    </div>
-    <div class="nav-group"><h4>Go pro</h4>
-      <a href="#cp"><span class="num">13</span>Competitive programming</a>
-      <a href="#plan"><span class="num">14</span>30-day training plan</a>
-      <a href="#customize"><span class="num">15</span>Customize &amp; fix things</a>
-    </div>
-    <div class="nav-group"><h4>Tools</h4>
-      <a href="#quiz"><span class="num">?</span>Key drill quiz</a>
-      <a href="#cheatsheet"><span class="num">≡</span>Cheat sheet</a>
-    </div>
+    <div class="folder"><button type="button" class="folder-name" aria-expanded="true">start</button><div class="files">
+      <a href="#welcome" title="Welcome &amp; roadmap">welcome.md</a>
+      <a href="#setup" title="Setup">setup.md</a>
+      <a href="#typing" title="1. Typing foundations">typing.md</a>
+    </div></div>
+    <div class="folder"><button type="button" class="folder-name" aria-expanded="true">vim-core</button><div class="files">
+      <a href="#modes" title="2. Open, quit &amp; modes">modes.md</a>
+      <a href="#motions" title="3. Moving around">motions.md</a>
+      <a href="#grammar" title="4. The editing language">grammar.md</a>
+      <a href="#textobjects" title="5. Text objects">text-objects.md</a>
+      <a href="#search" title="6. Search &amp; jump">search.md</a>
+      <a href="#visual" title="7. Visual mode">visual-mode.md</a>
+      <a href="#commandline" title="8. Commands &amp; replace">commands.md</a>
+      <a href="#registers" title="9. Copy, registers &amp; macros">registers.md</a>
+    </div></div>
+    <div class="folder"><button type="button" class="folder-name" aria-expanded="true">lazyvim</button><div class="files">
+      <a href="#lazyvim" title="10. LazyVim essentials">essentials.md</a>
+      <a href="#coding" title="11. Coding with LSP">lsp.md</a>
+      <a href="#plugins" title="12. Plugin power pack">plugins.md</a>
+    </div></div>
+    <div class="folder"><button type="button" class="folder-name" aria-expanded="true">go-pro</button><div class="files">
+      <a href="#cp" title="13. Competitive programming">competitive.md</a>
+      <a href="#plan" title="14. 30-day training plan">training-plan.md</a>
+      <a href="#customize" title="15. Customize &amp; fix things">customize.md</a>
+    </div></div>
+    <div class="folder"><button type="button" class="folder-name" aria-expanded="true">tools</button><div class="files">
+      <a href="#quiz" title="Key drill quiz">quiz.md</a>
+      <a href="#cheatsheet" title="Cheat sheet">cheatsheet.md</a>
+    </div></div>
   </nav>
 
   <button class="theme-btn" id="themeBtn">Switch to light theme</button>
@@ -62,9 +60,30 @@
 </aside>
 
 <main>
+<div class="bufferline" id="tabs"></div>
+<div class="buffer">
+<div class="gutter" id="gutter" aria-hidden="true"></div>
 
 <!-- ============================ 0 WELCOME ============================ -->
 <section class="lesson" id="welcome" data-title="Welcome">
+  <div class="dashboard">
+    <pre class="logo" data-nocopy aria-label="Neovim From Zero">███╗   ██╗███████╗ ██████╗ ██╗   ██╗██╗███╗   ███╗
+████╗  ██║██╔════╝██╔═══██╗██║   ██║██║████╗ ████║
+██╔██╗ ██║█████╗  ██║   ██║██║   ██║██║██╔████╔██║
+██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║
+██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
+╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝</pre>
+    <div class="tagline">from zero: "how do I quit?" to pro</div>
+    <div class="dash-menu">
+      <button type="button" data-action="find"><span>Find lesson</span><b>f</b></button>
+      <button type="button" data-action="resume"><span>Continue where you left off</span><b>c</b></button>
+      <button type="button" data-go="setup" data-key="s"><span>Setup</span><b>s</b></button>
+      <button type="button" data-go="quiz" data-key="q"><span>Key drill quiz</span><b>q</b></button>
+      <button type="button" data-go="cheatsheet" data-key="h"><span>Cheat sheet</span><b>h</b></button>
+      <button type="button" data-action="theme"><span>Switch theme</span><b>t</b></button>
+    </div>
+    <div class="dash-progress" id="dashProgress"></div>
+  </div>
   <div class="eyebrow">Lesson 0</div>
   <h1>Welcome. You're going to learn Neovim.</h1>
   <p class="lead">This course assumes you know nothing: not Vim, not the plugins, not even touch typing. Take one lesson at a time. Practice each lesson inside Neovim before moving on.</p>
@@ -1316,9 +1335,44 @@ vim.opt.shiftwidth = 4          -- indent size</code></pre>
   </tbody></table></div></div>
 </section>
 
+</div>
 </main>
 </div>
 
-<script src="app.js?v=3"></script>
+<footer class="statusline">
+  <div class="progress-bar"><span id="progressFill"></span></div>
+  <span class="sl-mode" id="slMode">NORMAL</span>
+  <span class="sl-seg sl-branch">main</span>
+  <span class="sl-file" id="slFile"></span>
+  <span class="sl-done"><span id="progressText">0 / 0</span> done</span>
+  <button type="button" class="sl-menu" data-action="menu">Space ▴ menu</button>
+  <span class="sl-seg" id="slScroll">Top</span>
+  <span class="sl-pos" id="slPos">1:1</span>
+</footer>
+
+<div class="float whichkey" id="whichkey" hidden>
+  <div class="float-title">Space</div>
+  <div class="wk-list">
+    <button type="button" data-action="find"><b>f</b><span>Find lesson</span></button>
+    <button type="button" data-action="home"><b>d</b><span>Start screen</span></button>
+    <button type="button" data-action="next"><b>n</b><span>Next lesson</span></button>
+    <button type="button" data-action="prev"><b>p</b><span>Previous lesson</span></button>
+    <button type="button" data-action="mark"><b>m</b><span>Mark as done</span></button>
+    <button type="button" data-action="quiz"><b>q</b><span>Key drill quiz</span></button>
+    <button type="button" data-action="cheat"><b>c</b><span>Cheat sheet</span></button>
+    <button type="button" data-action="theme"><b>t</b><span>Switch theme</span></button>
+    <button type="button" data-action="close"><b>Esc</b><span>Close</span></button>
+  </div>
+</div>
+
+<div class="picker-wrap" id="picker" hidden>
+  <div class="float picker">
+    <div class="float-title">Find lesson</div>
+    <input id="pickerInput" autocomplete="off" spellcheck="false" placeholder="Type to search…" aria-label="Find lesson">
+    <div class="picker-list" id="pickerList"></div>
+  </div>
+</div>
+
+<script src="app.js?v=4"></script>
 </body>
 </html>

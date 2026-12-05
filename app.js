@@ -35,6 +35,8 @@
     sidebar.classList.remove("open");
     window.scrollTo({ top: 0 });
     store.set("nvg-last", id);
+    if (id !== lessons[0].id) store.set("nvg-resume", id);
+    onShow(id);
   }
 
   links.forEach((a) =>
@@ -58,7 +60,8 @@
   function renderProgress() {
     links.forEach((a) => a.classList.toggle("done", done.has(a.getAttribute("href").slice(1))));
     const count = trackable.filter((l) => done.has(l.id)).length;
-    document.getElementById("progressText").textContent = `${count} / ${trackable.length}`;
+    document.getElementById("progressText").textContent = `${count}/${trackable.length}`;
+    document.getElementById("dashProgress").textContent = `${count} of ${trackable.length} lessons completed`;
     document.getElementById("progressFill").style.width = `${(count / trackable.length) * 100}%`;
     document.querySelectorAll(".mark-done").forEach((b) => {
       const id = b.closest(".lesson").id;
@@ -260,7 +263,7 @@
   }
 
   /* ---------- copy buttons on code blocks ---------- */
-  document.querySelectorAll("pre").forEach((pre) => {
+  document.querySelectorAll("pre:not([data-nocopy])").forEach((pre) => {
     const btn = document.createElement("button");
     btn.className = "copy-btn";
     btn.type = "button";
@@ -278,8 +281,225 @@
     pre.appendChild(btn);
   });
 
+  /* ---------- folders ---------- */
+  document.querySelectorAll(".folder-name").forEach((b) =>
+    b.addEventListener("click", () => b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") !== "true"))
+  );
+
+  /* ---------- tabs ---------- */
+  const linkFor = (id) => links.find((a) => a.getAttribute("href") === "#" + id);
+  const fileName = (id) => linkFor(id)?.textContent.trim() ?? id;
+  const tabsEl = document.getElementById("tabs");
+  let tabs = [];
+  let activeId = null;
+
+  function renderTabs() {
+    tabsEl.replaceChildren(...tabs.map((id) => {
+      const tab = document.createElement("div");
+      tab.className = "tab" + (id === activeId ? " active" : "");
+      const open = document.createElement("button");
+      open.type = "button";
+      open.textContent = fileName(id);
+      open.addEventListener("click", () => show(id));
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "tab-close";
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close " + fileName(id));
+      close.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const i = tabs.indexOf(id);
+        tabs.splice(i, 1);
+        if (id === activeId) show(tabs[Math.min(i, tabs.length - 1)] ?? lessons[0].id);
+        else renderTabs();
+      });
+      tab.append(open, close);
+      return tab;
+    }));
+    const el = tabsEl.querySelector(".tab.active");
+    if (el) tabsEl.scrollLeft = el.offsetLeft - 40;
+  }
+
+  /* ---------- line numbers and status line ---------- */
+  const gutter = document.getElementById("gutter");
+  const slScroll = document.getElementById("slScroll");
+  const slPos = document.getElementById("slPos");
+  let lines = [];
+
+  function buildGutter() {
+    const lesson = document.getElementById(activeId);
+    if (!lesson) return;
+    const base = gutter.parentElement.getBoundingClientRect().top;
+    const tops = [...lesson.querySelectorAll(".eyebrow, h1, h2, h3, p, li, tr, pre:not(.logo), .callout, .card, .grammar, .quiz, .search, .lesson-footer")]
+      .filter((el) => el.getClientRects().length)
+      .map((el) => el.getBoundingClientRect().top - base + (el.matches("pre") ? 8 : 3))
+      .sort((a, b) => a - b)
+      .filter((t, i, all) => i === 0 || t - all[i - 1] > 18);
+    lines = tops.map((top) => {
+      const span = document.createElement("span");
+      span.style.top = top + "px";
+      return span;
+    });
+    gutter.replaceChildren(...lines);
+    updatePosition();
+  }
+
+  function updatePosition() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.max(0, scrollY);
+    slScroll.textContent = y < 4 ? "Top" : y > max - 4 ? "Bot" : Math.round((y / max) * 100) + "%";
+    const edge = gutter.parentElement.getBoundingClientRect().top;
+    let cur = lines.findIndex((s) => edge + parseFloat(s.style.top) > 60);
+    if (cur < 0) cur = lines.length - 1;
+    // relative numbers, like LazyVim
+    lines.forEach((s, i) => {
+      s.textContent = i === cur ? i + 1 : Math.abs(i - cur);
+      s.className = i === cur ? "cur" : "";
+    });
+    slPos.textContent = `${Math.max(cur, 0) + 1}:1`;
+  }
+
+  addEventListener("scroll", updatePosition, { passive: true });
+  const resizeWatch = new ResizeObserver(() => buildGutter());
+  resizeWatch.observe(gutter.parentElement);
+  document.fonts?.ready.then(buildGutter);
+
+  function onShow(id) {
+    activeId = id;
+    if (!tabs.includes(id)) {
+      tabs.push(id);
+      if (tabs.length > 5) tabs.shift();
+    }
+    linkFor(id)?.closest(".folder")?.querySelector(".folder-name").setAttribute("aria-expanded", "true");
+    document.getElementById("slFile").textContent = fileName(id);
+    renderTabs();
+    buildGutter();
+    // start in the answer box, but don't pop up the keyboard on phones
+    if (id === "quiz" && matchMedia("(pointer: fine)").matches) {
+      setTimeout(() => document.getElementById("quizInput").focus({ preventScroll: true }));
+    }
+  }
+
+  /* ---------- mode ---------- */
+  const slMode = document.getElementById("slMode");
+  const whichkey = document.getElementById("whichkey");
+  const picker = document.getElementById("picker");
+  const isTyping = (el) => el?.matches?.("textarea, select, input:not([type=checkbox])");
+
+  function updateMode() {
+    const mode = !whichkey.hidden ? "MENU" : isTyping(document.activeElement) ? "INSERT" : "NORMAL";
+    slMode.textContent = slMode.dataset.mode = mode;
+  }
+  document.addEventListener("focusin", updateMode);
+  document.addEventListener("focusout", () => setTimeout(updateMode));
+
+  /* ---------- lesson finder ---------- */
+  const pickerInput = document.getElementById("pickerInput");
+  const pickerList = document.getElementById("pickerList");
+  let selected = 0;
+
+  function renderPicker() {
+    const q = pickerInput.value.trim().toLowerCase();
+    const found = lessons.filter((l) => `${l.dataset.title} ${fileName(l.id)} ${linkFor(l.id)?.title}`.toLowerCase().includes(q));
+    selected = Math.min(selected, Math.max(found.length - 1, 0));
+    pickerList.replaceChildren(...found.map((l, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = i === selected ? "sel" : "";
+      const name = document.createElement("span");
+      name.textContent = l.dataset.title;
+      const file = document.createElement("small");
+      file.textContent = fileName(l.id);
+      b.append(name, file);
+      b.addEventListener("click", () => { closeFloats(); show(l.id); });
+      return b;
+    }));
+    pickerList.querySelector(".sel")?.scrollIntoView({ block: "nearest" });
+  }
+
+  function closeFloats() {
+    whichkey.hidden = true;
+    picker.hidden = true;
+    pickerInput.blur();
+    updateMode();
+  }
+
+  pickerInput.addEventListener("input", () => { selected = 0; renderPicker(); });
+  pickerInput.addEventListener("keydown", (e) => {
+    const count = pickerList.children.length;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (count) selected = (selected + (e.key === "ArrowDown" ? 1 : count - 1)) % count;
+      renderPicker();
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      pickerList.children[selected]?.click();
+    }
+  });
+  picker.addEventListener("click", (e) => { if (e.target === picker) closeFloats(); });
+
+  /* ---------- actions and shortcuts ---------- */
+  const step = (n) => {
+    const next = lessons[lessons.findIndex((l) => l.id === activeId) + n];
+    if (next) show(next.id);
+  };
+  const actions = {
+    find() { picker.hidden = false; pickerInput.value = ""; selected = 0; renderPicker(); pickerInput.focus(); },
+    resume() { show(store.get("nvg-resume", "setup")); },
+    home() { show(lessons[0].id); },
+    next() { step(1); },
+    prev() { step(-1); },
+    mark() { document.querySelector(".lesson.active .mark-done")?.click(); },
+    quiz() { show("quiz"); },
+    cheat() { show("cheatsheet"); },
+    theme() { themeBtn.click(); },
+    menu() { whichkey.hidden = false; },
+    close() {},
+  };
+
+  function run(name) {
+    const wasOpen = !whichkey.hidden;
+    closeFloats();
+    if (!(name === "menu" && wasOpen)) actions[name]?.();
+    updateMode();
+  }
+
+  document.addEventListener("click", (e) => {
+    const action = e.target.closest("[data-action]");
+    if (action) run(action.dataset.action);
+    else if (!whichkey.hidden && !whichkey.contains(e.target)) closeFloats();
+  });
+
+  const menuKeys = { f: "find", d: "home", n: "next", p: "prev", m: "mark", q: "quiz", c: "cheat", t: "theme" };
+  const startKeys = { f: "find", c: "resume", t: "theme" };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeFloats();
+      if (isTyping(document.activeElement)) document.activeElement.blur();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || !picker.hidden || isTyping(e.target)) return;
+    if (!whichkey.hidden) {
+      if (menuKeys[e.key]) { e.preventDefault(); run(menuKeys[e.key]); }
+      else if (e.key === " ") { e.preventDefault(); closeFloats(); }
+      return;
+    }
+    if (e.key === " " && !e.target.matches("button, input")) {
+      e.preventDefault();
+      run("menu");
+      return;
+    }
+    if (activeId !== lessons[0].id || scrollY > innerHeight / 2) return;
+    const go = document.querySelector(`.dash-menu [data-key="${CSS.escape(e.key)}"]`);
+    if (startKeys[e.key]) { e.preventDefault(); run(startKeys[e.key]); }
+    else if (go) { e.preventDefault(); show(go.dataset.go); }
+  });
+
   /* ---------- start ---------- */
-  renderProgress();
+  history.scrollRestoration = "manual";
   const initial = location.hash.slice(1) || store.get("nvg-last", lessons[0].id);
   show(initial, false);
+  renderProgress();
+  addEventListener("load", () => setTimeout(() => window.scrollTo({ top: 0 })));
 })();
